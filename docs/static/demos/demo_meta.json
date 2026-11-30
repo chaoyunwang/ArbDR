@@ -1,0 +1,38 @@
+{
+  "docunet": {
+    "width": 1050,
+    "height": 1405,
+    "iters_used": 1,
+    "timing_ms": {
+      "lnet_ms": 154.01,
+      "cnet_ms": 190.65,
+      "fnet_ms": 690.29,
+      "remap_ms": 135.37,
+      "total_ms": 1443.71
+    }
+  },
+  "udir": {
+    "width": 775,
+    "height": 485,
+    "iters_used": 4,
+    "timing_ms": {
+      "lnet_ms": 136.34,
+      "cnet_ms": 142.86,
+      "fnet_ms": 1644.37,
+      "remap_ms": 39.58,
+      "total_ms": 2029.67
+    }
+  },
+  "warpdoc": {
+    "width": 1050,
+    "height": 1400,
+    "iters_used": 1,
+    "timing_ms": {
+      "lnet_ms": 148.74,
+      "cnet_ms": 169.23,
+      "fnet_ms": 951.32,
+      "remap_ms": 138.83,
+      "total_ms": 1632.31
+    }
+  }
+}
