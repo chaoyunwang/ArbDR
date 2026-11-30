@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
+outputs/
+runs/
+*.log
+checkpoints/*.pkl
+checkpoints/*.pth
+eval/raft/*.onnx
+deploy/models/*.onnx
+!checkpoints/.gitkeep
+!eval/raft/.gitkeep
+!deploy/models/.gitkeep
