@@ -1,8 +1,8 @@
 """
 Download and verify pretrained ArbDR, CPU ONNX, and RAFT ONNX weights.
 
-Primary mirror: GitHub Releases (`--source github`).
-Fallback mirror: Hugging Face Model Hub `Chao-Yun/ArbDR` (`--source hf`).
+Primary mirror: Hugging Face Model Hub `Chao-Yun/ArbDR` (`--source hf`, tried first in `--source auto`).
+Fallback mirror: GitHub Releases `v1.0.0` (`--source github`).
 
 Usage:
     python scripts/download_weights.py                # Download arbdr.pkl

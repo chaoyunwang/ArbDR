@@ -22,6 +22,7 @@ from data.crop_augmentation import (
     RegionExtractor,
     crop_image_with_affine_and_margin,
     crop_image_with_affine_and_margin_mask,
+    imread_unicode,
     pipeline_crop_flow,
     pipeline_with_mask_polygon,
 )
@@ -68,7 +69,10 @@ class UVDocDataset(BaseDataset):
         img_path = pjoin(self.dataroot, "img", f"{sample_id}.png")
         grid2D_path = pjoin(self.dataroot, "grid2d", f"{sample_name}.mat")
 
-        img_rgb = cv2.cvtColor(cv2.imread(img_path), cv2.COLOR_BGR2RGB)
+        img_bgr = imread_unicode(img_path, cv2.IMREAD_COLOR)
+        if img_bgr is None:
+            raise FileNotFoundError(f"Failed to read UVDoc image: {img_path}")
+        img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
         with h5.File(grid2D_path, "r") as file:
             grid2D_ = np.array(file["grid2d"][:].T.transpose(2, 0, 1))
 

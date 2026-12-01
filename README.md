@@ -90,7 +90,7 @@ Alongside the model, this repository provides two paper evaluation protocols:
 ## Quick Start
 
 ### 1. Online Browser Demo (Zero Install)
-Open **[https://chao-yun-arbdr.static.hf.space/](https://chao-yun-arbdr.static.hf.space/)** and drop any document photo directly onto the darkroom canvas. All three FP32 ONNX stages execute inside your browser via WebAssembly (`onnxruntime-web`).
+Open **[https://chao-yun-arbdr.static.hf.space/](https://chao-yun-arbdr.static.hf.space/)** and drop any document photo directly onto the interactive demo canvas. All three FP32 ONNX stages execute inside your browser via WebAssembly (`onnxruntime-web`).
 
 ### 2. Local CPU Inference (`deploy/`, Zero PyTorch Required)
 ```bash
@@ -118,6 +118,7 @@ python demo.py --input assets/samples --output outputs/demo --save_stages
 python infer.py --input /path/to/DocUNet/crop --output outputs/docunet --ckpt checkpoints/arbdr.pkl
 python tests/test_smoke.py
 ```
+*(For exact paper evaluation tables, install system Tesseract OCR v5.4 with `chi_sim` for DocReal and MATLAB R2024b + `matlabengine`; see [`docs/TRAINING_AND_DATA.md`](./docs/TRAINING_AND_DATA.md) for all 6 benchmark download links and 3-stage training.)*
 
 ---
 

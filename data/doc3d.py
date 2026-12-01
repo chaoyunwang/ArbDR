@@ -21,6 +21,7 @@ from data.crop_augmentation import (
     RegionExtractor,
     crop_image_with_affine_and_margin,
     crop_image_with_affine_and_margin_mask,
+    imread_unicode,
     pipeline_crop_flow,
     pipeline_with_mask_polygon,
 )
@@ -86,7 +87,9 @@ class Doc3DDataset(BaseDataset):
         with h5.File(grid2D_path, "r") as file:
             grid2D_ = np.array(file["grid2D"][:].T.transpose(2, 0, 1))
 
-        img_bgr = cv2.imread(img_path, cv2.IMREAD_COLOR)
+        img_bgr = imread_unicode(img_path, cv2.IMREAD_COLOR)
+        if img_bgr is None:
+            raise FileNotFoundError(f"Failed to read Doc3D image: {img_path}")
         img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
         img_aug = self.appearance_transform(image=img_rgb)["image"]
 

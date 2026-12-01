@@ -25,6 +25,19 @@ from shapely.geometry import Polygon, box
 from arbdr.model import GRID_SIZE, IMG_SIZE
 
 
+def imread_unicode(path: str, flags: int = cv2.IMREAD_COLOR) -> Optional[np.ndarray]:
+    """Read an image safely even when the file path contains non-ASCII/Unicode characters."""
+    img = cv2.imread(path, flags)
+    if img is not None:
+        return img
+    if not os.path.isfile(path):
+        return None
+    data = np.fromfile(path, dtype=np.uint8)
+    if data.size == 0:
+        return None
+    return cv2.imdecode(data, flags)
+
+
 def random_rotation_matrix(max_angle_deg: float = 20.0) -> np.ndarray:
     theta = np.deg2rad(np.random.uniform(-max_angle_deg, max_angle_deg))
     c, s = np.cos(theta), np.sin(theta)
@@ -430,7 +443,7 @@ class ImageList:
         if not self.samples:
             return None
         path = self.samples[random.randrange(len(self.samples))]
-        img = cv2.imread(path)
+        img = imread_unicode(path, cv2.IMREAD_COLOR)
         if img is None:
             return None
         return cv2.cvtColor(img, cv2.COLOR_BGR2RGB)

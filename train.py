@@ -9,11 +9,13 @@ Paper Sec. IV-A training schedule:
 
 import argparse
 import os
+import random
 from pathlib import Path
 
+import numpy as np
 import torch
 from accelerate import Accelerator
-from accelerate.utils import DistributedDataParallelKwargs
+from accelerate.utils import DistributedDataParallelKwargs, set_seed
 
 from arbdr.geometry import bilinear_unwarping, compose_grids
 from arbdr.losses import ArbDRLoss
@@ -85,10 +87,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--bg_txt", type=str, default=None, help="Optional image_list.txt under bg_dir.")
 
     parser.add_argument("--epochs", type=int, default=None, help="Defaults: 30 for lnet/cnet, 10 for fnet.")
-    parser.add_argument("--batch_size", type=int, default=36)
+    parser.add_argument(
+        "--batch_size",
+        type=int,
+        default=9,
+        help="Per-GPU batch size (use 9 on 4 GPUs for paper global batch size 36; 36 on 1 GPU).",
+    )
     parser.add_argument("--lr", type=float, default=1e-5)
     parser.add_argument("--weight_decay", type=float, default=1e-4)
     parser.add_argument("--num_workers", type=int, default=4)
+    parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility (-1 to disable).")
 
     parser.add_argument("--alpha", type=float, default=1.0, help="Weight for L_2D.")
     parser.add_argument("--beta", type=float, default=0.05, help="Weight for L_SSIM.")
@@ -117,10 +125,22 @@ def main() -> None:
     args = parse_args()
     epochs = args.epochs if args.epochs is not None else (10 if args.stage == "fnet" else 30)
 
+    if args.seed >= 0:
+        random.seed(args.seed)
+        np.random.seed(args.seed)
+        torch.manual_seed(args.seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(args.seed)
+        set_seed(args.seed)
+
     ddp_kwargs = DistributedDataParallelKwargs(broadcast_buffers=False, find_unused_parameters=True)
     accelerator = Accelerator(kwargs_handlers=[ddp_kwargs])
 
-    if args.resume and os.path.isfile(args.resume):
+    if args.resume:
+        if not os.path.isfile(args.resume):
+            raise FileNotFoundError(
+                f"Resume checkpoint not found: '{args.resume}'. Please provide an exact .pkl file path."
+            )
         model = load_arbdr_model(args.resume, device="cpu", strict=False)
         accelerator.print(f"Loaded checkpoint from {args.resume}")
     else:

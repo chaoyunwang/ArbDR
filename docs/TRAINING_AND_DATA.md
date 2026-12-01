@@ -17,6 +17,7 @@ Consistent with the paper (Section IV-A), ArbDR is trained on a composite datase
    - Dataset archive: [`UVDoc_final.zip`](https://igl.ethz.ch/projects/uvdoc/UVDoc_final.zip) (20,000 samples across 4,032 geometric templates)
 
 3. **MIT Indoor Scenes (`indoorCVPR_09`)**
+   - Dataset page: [MIT Indoor Scenes](https://web.mit.edu/torralba/www/indoor.html) ([`indoorCVPR_09.tar`](http://groups.csail.mit.edu/vision/LabelMe/NewImages/indoorCVPR_09.tar), ~2.4 GB)
    - Used as background imagery (15,620 indoor images under `Images/`) composited onto document silhouettes to simulate cluttered real-world capturing environments.
 
 Arrange your datasets as follows (exact paths are passed via CLI flags):
@@ -63,40 +64,41 @@ ArbDR consists of three lightweight `UVDocnet` blocks (`num_filter=32`, `kernel_
 | **2** | `cnet` | **C-Net** (`*_coarse`) | `L-Net`, `F-Net` | **30** | $\alpha \mathcal{L}_{2D} + \beta \mathcal{L}_{SSIM} + \gamma \mathcal{L}_{AL} + \lambda \mathcal{L}_{Affine}$ |
 | **3** | `fnet` | **F-Net** (`*_refine`, initialized from converged `C-Net` via `--init_fnet_from_cnet`) | `L-Net`, `C-Net` (`torch.no_grad()` + `compose_grids`) | **10** | $\alpha \mathcal{L}_{2D} + \beta \mathcal{L}_{SSIM} + \gamma \mathcal{L}_{AL}$ (no $\mathcal{L}_{Affine}$) |
 
-- **Optimizer & Schedule**: `AdamW`, `lr = 1e-5`, linear decay (`LinearLR` to 0), `weight_decay = 1e-4`, global `batch_size = 36` (paper setup: 4 x RTX 4090 GPUs).
+- **Optimizer & Schedule**: `AdamW`, `lr = 1e-5`, linear decay (`LinearLR` to 0), `weight_decay = 1e-4`, per-GPU `batch_size = 9` on 4 x RTX 4090 GPUs (global `batch_size = 36`; pass `--batch_size 36` on a single GPU if VRAM permits, or adjust via Accelerate gradient accumulation).
+- **Checkpoints, Resuming & Model Selection**: `train.py` saves `ep_{epoch}_{avg_loss}.pkl` per epoch without an in-loop benchmark evaluator; run `infer.py` + `eval/evaluate.py` on saved checkpoints to select the best epoch, and pass an **exact `.pkl` file path** to `--resume` (missing paths raise `FileNotFoundError`).
 - **Default Loss Weights**: $\alpha = 1.0$ (`L_2D`), $\beta = 0.05$ (`L_SSIM`), $\gamma = 0.2$ (`L_AL`), $\lambda = 5.0$ (`L_Affine`).
   - *Note on Table II(c) (`AL: w/o`)*: Pass `--lam 0.0` during Stages 1–2 to ablate the affine matrix regularization loss.
 
 ### Runnable Training Commands
 
 ```bash
-# Stage 1: Localization Network (L-Net) — 30 epochs
-accelerate launch --multi_gpu train.py \
+# Stage 1: Localization Network (L-Net) — 30 epochs (per-GPU batch_size=9 x 4 GPUs = global 36)
+accelerate launch --multi_gpu --num_processes 4 train.py \
   --stage lnet --data_to_use both \
   --data_path_doc3d /path/to/doc3D-dataset \
   --data_path_uvdoc /path/to/UVDoc_final \
   --bg_dir /path/to/indoorCVPR_09/Images \
-  --batch_size 36 --epochs 30 --lr 1e-5 \
+  --batch_size 9 --epochs 30 --lr 1e-5 --seed 42 \
   --output_dir ./runs/arbdr
 
 # Stage 2: Coarse Rectification Network (C-Net) — 30 epochs
-accelerate launch --multi_gpu train.py \
+accelerate launch --multi_gpu --num_processes 4 train.py \
   --stage cnet --data_to_use both \
   --data_path_doc3d /path/to/doc3D-dataset \
   --data_path_uvdoc /path/to/UVDoc_final \
   --bg_dir /path/to/indoorCVPR_09/Images \
-  --resume ./runs/arbdr/lnet/ep_30_*.pkl \
-  --batch_size 36 --epochs 30 --lr 1e-5 \
+  --resume ./runs/arbdr/lnet/ep_30_<loss>.pkl \
+  --batch_size 9 --epochs 30 --lr 1e-5 --seed 42 \
   --output_dir ./runs/arbdr
 
 # Stage 3: Fine Iterative Refinement Network (F-Net) — 10 epochs
-accelerate launch --multi_gpu train.py \
+accelerate launch --multi_gpu --num_processes 4 train.py \
   --stage fnet --init_fnet_from_cnet --data_to_use both \
   --data_path_doc3d /path/to/doc3D-dataset \
   --data_path_uvdoc /path/to/UVDoc_final \
   --bg_dir /path/to/indoorCVPR_09/Images \
-  --resume ./runs/arbdr/cnet/ep_30_*.pkl \
-  --batch_size 36 --epochs 10 --lr 1e-5 \
+  --resume ./runs/arbdr/cnet/ep_30_<loss>.pkl \
+  --batch_size 9 --epochs 10 --lr 1e-5 --seed 42 \
   --output_dir ./runs/arbdr
 ```
 
@@ -113,5 +115,13 @@ accelerate launch --multi_gpu train.py \
 | **DIR300** | 300 / 300 | 90 (`OCR_FILES_DIR300`) | `eng` | MSSIM, LD, AD, AAD | CER, ED, ACER, AED | `DIR300/{dist,gt}` |
 | **DocReal** | 200 / 50 | 200 (50 x 4) | `chi_sim` | MSSIM, LD, AD, AAD | CER, ED, ACER, AED | `DocReal/{distorted,scanned}` |
 
-- Official geometric metrics use MATLAB (R2024b) with SIFTflow (`eval/matlab/`).
-- OCR and Layout-Aligned OCR metrics (`ACER`/`AED`) use Tesseract OCR (`eng` + `chi_sim` for DocReal) and RAFT ONNX flow alignment (`eval/raft/optical_flow_estimation_raft_2023aug.onnx`).
+- **Benchmark Sources & Downloads**:
+  - **DocUNet**: [cvlab-stonybrook / DocUNet Project Page](https://www3.cs.stonybrook.edu/~cvl/docunet.html)
+  - **UDIR**: [fh2019ustc/DocTr-Plus](https://github.com/fh2019ustc/DocTr-Plus)
+  - **WarpDoc**: [Visual Intelligence Lab / WarpDoc](https://sg-vilab.github.io/dataset/warpdoc/)
+  - **WarpDoc-Crop**: [`WarpDoc-Crop_images.zip` on Hugging Face Hub](https://huggingface.co/Chao-Yun/ArbDR/blob/main/datasets/WarpDoc-Crop_images.zip) (pairs with `WarpDoc/digital_margin/` ground truth)
+  - **DIR300**: [fh2019ustc/DocGeoNet](https://github.com/fh2019ustc/DocGeoNet)
+  - **DocReal**: [irisXcoding/DocReal](https://github.com/irisXcoding/DocReal)
+- **System Prerequisites for Full Paper Evaluation**:
+  - **OCR (`--metrics ocr`)**: System `tesseract-ocr` (`v5.4` recommended) + `tesseract-ocr-chi-sim` (required for DocReal) and RAFT ONNX flow (`eval/raft/optical_flow_estimation_raft_2023aug.onnx`).
+  - **Official Geometric Metrics (`--metrics visual` / `all`)**: MATLAB (`R2024b`) with Python `matlabengine` and bundled SIFTflow MEX utilities (`eval/matlab/`); if MATLAB is unavailable, pass `--metrics python_visual` for MATLAB-free 5-scale MS-SSIM and RAFT flow diagnostics.

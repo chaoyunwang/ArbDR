@@ -497,6 +497,27 @@ code {
   text-align: justify;
 }
 
+.contrib-list {
+  margin: 18px 0 0;
+  padding: 14px 18px 14px 34px;
+  max-width: 880px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.contrib-list li + li {
+  margin-top: 6px;
+}
+
+.contrib-list strong {
+  color: var(--ink);
+}
+
 .paper-figure {
   margin: 0;
   background: var(--bg);
@@ -736,18 +757,18 @@ code {
    ========================================================= */
 .case-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
 .case-card {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .case-card.hidden {
@@ -785,7 +806,7 @@ code {
 
 .case-thumb img {
   width: 100%;
-  height: 165px;
+  height: 235px;
   object-fit: contain;
 }
 

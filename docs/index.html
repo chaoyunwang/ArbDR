@@ -144,6 +144,11 @@
       <p class="abstract-text">
         Real-world document photographs exhibit coupled perspective skews, physical paper folds, and local text curvature under either heavy background clutter or cropped incomplete page boundaries—settings where boundary-dependent corner detectors and single-stage predictors frequently fail. We propose <strong>ArbDR</strong>, a three-stage cascaded rectification framework built around 45 &times; 31 control grids (8.0M parameters per stage). First, a localization network (<strong>L-Net</strong>) fits a canonical affine normalization from foreground grid predictions to reject extraneous backgrounds and stabilize aspect scale. Next, a coarse rectification network (<strong>C-Net</strong>) removes global geometric curvature and analytically maps the control grid back to original input coordinates. Finally, a lightweight fine refinement network (<strong>F-Net</strong>) iteratively composes residual grids guided by an unsupervised <strong>Axis-Aligned Line Entropy</strong> (<em>H</em><sub>align</sub>) stopping criterion, collapsing the entire cascade into a single high-resolution sampling step (~1.2 iterations on average). Across six benchmarks (DocUNet, UDIR, WarpDoc, WarpDoc-Crop, DIR300, DocReal), ArbDR reduces AAD error by <strong>14.1%–34.7%</strong> over prior methods. We also release two evaluation protocols: masked geometric metrics (<strong>AD-M / AAD-M</strong>) for partial pages and RAFT-aligned OCR metrics (<strong>ACER / AED</strong>).
       </p>
+      <ul class="contrib-list">
+        <li><strong>Unified Three-Stage Cascade (<code>L-Net &rarr; C-Net &rarr; F-Net</code>):</strong> Decouples canonical affine framing, coarse unwarping, and local residual refinement using compact <code>45 &times; 31</code> control grids (24.0M params total) collapsed into a single backward warp—handling cluttered backgrounds, incomplete boundaries, and complete pages without border detectors.</li>
+        <li><strong>Unsupervised Adaptive Stopping (<em>H</em><sub>align</sub>):</strong> Tracks RBF-propagated LSD line orientations across F-Net steps and halts per image once alignment dispersion converges (~1.2 iterations on average), preventing fixed-step over-warping.</li>
+        <li><strong>Faithful Evaluation Protocols &amp; Assets:</strong> Introduces RAFT-aligned OCR metrics (<code>ACER</code> / <code>AED</code>), foreground-masked geometric metrics (<code>AD-M</code> / <code>AAD-M</code>), and the 1,020-image <code>WarpDoc-Crop</code> benchmark, reducing AAD error by <strong>14.1%–34.7%</strong> across six benchmarks.</li>
+      </ul>
     </div>
   </section>
 
@@ -331,7 +336,7 @@
         </div>
       </div>
       <p class="section-sub">
-        Nine native-proportion ONNX CPU rectifications selected from the benchmarks and paper figures. Click any image to inspect full resolution.
+        Nine native-proportion ONNX CPU rectifications spanning cluttered backgrounds, cropped incomplete boundaries, and complete pages. Click any image to inspect full resolution.
       </p>
 
       <div id="case-gallery-grid" class="case-grid" aria-live="polite"></div>
