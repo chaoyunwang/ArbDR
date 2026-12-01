@@ -48,6 +48,11 @@ ASSETS: Dict[str, Dict[str, str]] = {
 }
 
 ONNX_EXPECTED_FILES = ("arbdr_lnet.onnx", "arbdr_cnet.onnx", "arbdr_fnet.onnx")
+ONNX_SHA256 = {
+    "arbdr_lnet.onnx": "9f18453c365465f45572d9506d551d1c5bedc0ff33731e8d0693be59ac647e18",
+    "arbdr_cnet.onnx": "1554c78b77d255fa2e1f2906b295f92fc4d98667ea927240ca143730398721ec",
+    "arbdr_fnet.onnx": "dfcec19e898859628c2eaea59cc6b4d8854f5038ee599a78de869851c2103cdd",
+}
 
 
 def compute_sha256(path: Path) -> str:
@@ -68,8 +73,14 @@ def verify_asset(key: str) -> bool:
                 print(f"[MISSING] deploy/models/{fn}")
                 ok = False
             else:
+                digest = compute_sha256(p)
+                expected = ONNX_SHA256[fn]
                 mb = p.stat().st_size / (1024 * 1024)
-                print(f"[OK] deploy/models/{fn} ({mb:.2f} MB)")
+                if digest.lower() != expected.lower():
+                    print(f"[MISMATCH] deploy/models/{fn}: got {digest}, expected {expected}")
+                    ok = False
+                else:
+                    print(f"[OK] deploy/models/{fn} ({mb:.2f} MB, sha256={digest[:16]}...)")
         return ok
 
     info = ASSETS[key]
@@ -121,27 +132,28 @@ def download_asset(key: str, base_url: str, hf_url: str = HF_BASE_URL, source: s
         mdir = ROOT_DIR / info["dest"]
         mdir.mkdir(parents=True, exist_ok=True)
         if not force and all((mdir / fn).is_file() for fn in ONNX_EXPECTED_FILES):
-            verify_asset("onnx")
-            return
-        if source == "hf":
-            _download_onnx_from_hf(mdir, hf_url)
-            verify_asset("onnx")
-            return
-        try:
-            with tempfile.TemporaryDirectory() as tmpdir:
-                zip_path = Path(tmpdir) / info["filename"]
-                _download_with_progress(url, zip_path)
-                digest = compute_sha256(zip_path)
-                if digest.lower() != info["sha256"].lower():
-                    raise RuntimeError(f"Checksum mismatch for {info['filename']}: {digest}")
-                with zipfile.ZipFile(zip_path, "r") as zf:
-                    zf.extractall(mdir)
-        except Exception as exc:
-            if source == "github":
-                raise
-            print(f"[WARN] GitHub Releases download failed ({exc}); falling back to Hugging Face mirror...")
-            _download_onnx_from_hf(mdir, hf_url)
-        verify_asset("onnx")
+            if verify_asset("onnx"):
+                return
+            print("[WARN] Re-downloading corrupted ONNX files...")
+        if source in {"auto", "hf"}:
+            try:
+                _download_onnx_from_hf(mdir, hf_url)
+                if verify_asset("onnx"):
+                    return
+            except Exception as exc:
+                if source == "hf":
+                    raise
+                print(f"[WARN] Hugging Face download failed ({exc}); falling back to GitHub Releases...")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            zip_path = Path(tmpdir) / info["filename"]
+            _download_with_progress(url, zip_path)
+            digest = compute_sha256(zip_path)
+            if digest.lower() != info["sha256"].lower():
+                raise RuntimeError(f"Checksum mismatch for {info['filename']}: {digest}")
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                zf.extractall(mdir)
+        if not verify_asset("onnx"):
+            raise RuntimeError("Downloaded ONNX files failed SHA256 verification.")
         return
 
     dest = ROOT_DIR / info["dest"]
@@ -154,14 +166,14 @@ def download_asset(key: str, base_url: str, hf_url: str = HF_BASE_URL, source: s
     hf_file_url = f"{hf_url.rstrip('/')}/{info['hf_path']}"
     if source == "hf":
         _download_with_progress(hf_file_url, dest)
+    elif source == "github":
+        _download_with_progress(url, dest)
     else:
         try:
-            _download_with_progress(url, dest)
-        except Exception as exc:
-            if source == "github":
-                raise
-            print(f"[WARN] GitHub Releases download failed ({exc}); falling back to Hugging Face mirror...")
             _download_with_progress(hf_file_url, dest)
+        except Exception as exc:
+            print(f"[WARN] Hugging Face download failed ({exc}); falling back to GitHub Releases...")
+            _download_with_progress(url, dest)
 
     if not verify_asset(key):
         raise RuntimeError(f"Downloaded file {dest} failed SHA256 verification.")

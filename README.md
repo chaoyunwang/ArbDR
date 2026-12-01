@@ -32,31 +32,31 @@
 <div align="center">
 <table>
   <tr>
-    <th width="33.3%">Large Cluttered Background (WarpDoc · 65% BG)</th>
+    <th width="33.3%">Large Cluttered Background (WarpDoc · 57% BG)</th>
     <th width="33.3%">Incomplete Boundary (UDIR)</th>
-    <th width="33.3%">Complete Severe Warp (DocUNet)</th>
+    <th width="33.3%">Complete Boundary (DocUNet)</th>
   </tr>
   <tr>
     <td align="center">
-      <img src="docs/static/demos/bg_lotto_input.jpg" width="47%" alt="WarpDoc large background LOTTO input"/>
-      <img src="docs/static/demos/bg_lotto_final.jpg" width="47%" alt="ArbDR rectified LOTTO output"/>
+      <img src="docs/static/demos/bg_ufo_input.jpg" width="47%" alt="WarpDoc perspective handheld TIME page input"/>
+      <img src="docs/static/demos/bg_ufo_final.jpg" width="47%" alt="ArbDR rectified TIME page output"/>
     </td>
     <td align="center">
-      <img src="docs/static/demos/inc_amex_input.jpg" width="47%" alt="UDIR incomplete boundary input"/>
-      <img src="docs/static/demos/inc_amex_final.jpg" width="47%" alt="ArbDR rectified UDIR output"/>
+      <img src="docs/static/demos/inc_reboot_input.jpg" width="47%" alt="UDIR incomplete boundary input"/>
+      <img src="docs/static/demos/inc_reboot_final.jpg" width="47%" alt="ArbDR rectified UDIR output"/>
     </td>
     <td align="center">
-      <img src="docs/static/demos/comp_door_input.jpg" width="47%" alt="DocUNet severe warp input"/>
-      <img src="docs/static/demos/comp_door_final.jpg" width="47%" alt="ArbDR rectified DocUNet output"/>
+      <img src="docs/static/demos/comp_game_input.jpg" width="47%" alt="DocUNet crumpled magazine input"/>
+      <img src="docs/static/demos/comp_game_final.jpg" width="47%" alt="ArbDR rectified DocUNet output"/>
     </td>
   </tr>
   <tr>
-    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD 0.062 · 2 Iters)</strong></sub></td>
-    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD-M 0.126 · 2 Iters)</strong></sub></td>
-    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD 0.085 · 2 Iters)</strong></sub></td>
+    <td align="center"><sub>Input &nbsp;&rarr;&nbsp; <strong>ArbDR (1 Iter · AAD 0.062)</strong></sub></td>
+    <td align="center"><sub>Input &nbsp;&rarr;&nbsp; <strong>ArbDR (2 Iters · AAD-M 0.126)</strong></sub></td>
+    <td align="center"><sub>Input &nbsp;&rarr;&nbsp; <strong>ArbDR (2 Iters · AAD 0.085)</strong></sub></td>
   </tr>
 </table>
-<sub>Explore <strong>8 multi-regime cases</strong> &amp; the interactive <strong>Adaptive H<sub>align</sub> Convergence Visualizer</strong> on the live <a href="https://chao-yun-arbdr.static.hf.space/">Project Page</a>.</sub>
+<sub>Explore <strong>9 multi-regime cases</strong> &amp; the <strong>Adaptive H<sub>align</sub> Convergence Visualizer</strong> on the <a href="https://chao-yun-arbdr.static.hf.space/">Project Page</a>.</sub>
 </div>
 
 ---
@@ -96,7 +96,7 @@ Open **[https://chao-yun-arbdr.static.hf.space/](https://chao-yun-arbdr.static.h
 ```bash
 git clone https://github.com/chaoyunwang/ArbDR.git && cd ArbDR
 pip install -r deploy/requirements_cpu_onnx.txt
-python scripts/download_weights.py --onnx --source hf
+python scripts/download_weights.py --onnx
 
 # Batch rectify on CPU (Adaptive stopping or Fast 1-Iter preset)
 python deploy/infer_onnx.py --input assets/samples --output outputs/onnx_demo --threads 8 --benchmark
@@ -105,14 +105,14 @@ python deploy/infer_onnx.py --input assets/samples --output outputs/onnx_fast --
 # Launch local Project Page + Multi-threaded CPU Studio at http://127.0.0.1:7860
 python deploy/web_server.py --host 127.0.0.1 --port 7860 --threads 8
 ```
-*(CPU ONNX matches PyTorch FP32 Adaptive output to **50.33 dB PSNR / 0.295 MAE**. See [`deploy/README.md`](./deploy/README.md) for Python API & ONNX export.)*
+*(CPU ONNX matches PyTorch FP32 Adaptive output to **50.33 dB PSNR / 0.295 MAE** in isolated synthetic tests and **44.96 dB PSNR** across sampled DocUNet released predictions. See [`deploy/README.md`](./deploy/README.md) for Python API & ONNX export.)*
 
 ### 3. Full PyTorch GPU Environment (Paper Benchmarks & Training)
 ```bash
 conda create -n arbdr python=3.10 -y && conda activate arbdr
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 pip install -r requirements.txt          # or requirements_infer.txt for inference only
-python scripts/download_weights.py --all --source hf
+python scripts/download_weights.py --all
 
 python demo.py --input assets/samples --output outputs/demo --save_stages
 python infer.py --input /path/to/DocUNet/crop --output outputs/docunet --ckpt checkpoints/arbdr.pkl
@@ -125,11 +125,11 @@ python tests/test_smoke.py
 
 | Asset | Purpose | Target Path | Download |
 | :--- | :--- | :--- | :--- |
-| `arbdr.pkl` (91.6 MB) | Pretrained 3-stage checkpoint (`24.0M` params) | `checkpoints/arbdr.pkl` | [Hugging Face](https://huggingface.co/Chao-Yun/ArbDR/blob/main/arbdr.pkl) · [Release v1.0.0](https://github.com/chaoyunwang/ArbDR/releases/tag/v1.0.0) |
-| CPU ONNX Models (83.9 MB) | Standalone `arbdr_{lnet,cnet,fnet}.onnx` FP32 graphs | `deploy/models/` | [Hugging Face](https://huggingface.co/Chao-Yun/ArbDR/tree/main/onnx) · [Release v1.0.0](https://github.com/chaoyunwang/ArbDR/releases/tag/v1.0.0) |
-| `optical_flow_estimation_raft_2023aug.onnx` (61.2 MB) | RAFT optical flow ONNX for `ACER`/`AED` eval | `eval/raft/` | [Hugging Face](https://huggingface.co/Chao-Yun/ArbDR/blob/main/optical_flow_estimation_raft_2023aug.onnx) · [Release v1.0.0](https://github.com/chaoyunwang/ArbDR/releases/tag/v1.0.0) |
-| `WarpDoc-Crop_images.zip` (909 MB) | Tight-cropped WarpDoc benchmark (1,020 images) | `datasets/WarpDoc_crop/image/` | [Release v1.0.0](https://github.com/chaoyunwang/ArbDR/releases/tag/v1.0.0) |
-| Pre-computed Results | Predicted pages across all 6 benchmarks | `outputs/` | [Release v1.0.0](https://github.com/chaoyunwang/ArbDR/releases/tag/v1.0.0) · [Baidu Cloud (`mdqd`)](https://pan.baidu.com/s/1aI7WpmOU8YjXGtkneknCSw?pwd=mdqd) |
+| `arbdr.pkl` (91.6 MB) | Pretrained 3-stage checkpoint (`24.0M` params) | `checkpoints/arbdr.pkl` | [Hugging Face Hub](https://huggingface.co/Chao-Yun/ArbDR/blob/main/arbdr.pkl) |
+| CPU ONNX Models (90.4 MB) | Standalone `arbdr_{lnet,cnet,fnet}.onnx` FP32 graphs | `deploy/models/` | [Hugging Face Hub (`onnx/`)](https://huggingface.co/Chao-Yun/ArbDR/tree/main/onnx) |
+| `optical_flow_estimation_raft_2023aug.onnx` (61.2 MB) | RAFT optical flow ONNX for `ACER`/`AED` eval | `eval/raft/` | [Hugging Face Hub](https://huggingface.co/Chao-Yun/ArbDR/blob/main/optical_flow_estimation_raft_2023aug.onnx) |
+| `WarpDoc-Crop_images.zip` (909 MB) | Tight-cropped WarpDoc benchmark (1,020 images) | `datasets/WarpDoc_crop/image/` | Uploaded to `Chao-Yun/ArbDR` (`datasets/`) / GitHub Draft Release staging |
+| Pre-computed Results | Predicted pages across all 6 benchmarks | `outputs/` | [Baidu Cloud (`mdqd`)](https://pan.baidu.com/s/1aI7WpmOU8YjXGtkneknCSw?pwd=mdqd) |
 
 ---
 
@@ -190,6 +190,11 @@ python eval/evaluate.py --benchmark warpdoc --gt_dir /path/to/WarpDoc/digital_ma
 # Aggregate raw res.txt / ocr_res.json across methods & benchmarks into CSV/JSON/Markdown
 python scripts/aggregate_benchmark_metrics.py --metrics_root /path/to/Benchmark_results --output_dir outputs/summary
 ```
+
+#### Reproducibility & Parity Notes
+- **PyTorch GPU vs. Paper Tables**: Verified on DIR300 sampled predictions (`42.65 dB` PSNR) and full DocUNet inference + 50-page OCR (`1.18` avg. F-Net iters, `CER = 0.1668`, `ACER = 0.0464` using Tesseract `5.2.0` vs. `CER = 0.166` / `ACER = 0.049` reported with Tesseract `5.4` in Table I).
+- **Zero-PyTorch CPU ONNX Parity**: Sampled DocUNet predictions match PyTorch GPU reference PNGs to **`44.96 dB` mean PSNR (`0.663 / 255` MAE)**; UDIR sampled predictions match to **`39.45 dB` mean PSNR** (`0.50`–`0.89 / 255` MAE on typical samples, with slight LSD threshold variance on flat edge cases).
+- **Exact Environment for Paper Numbers**: Official geometric metrics (`MS-SSIM`, `LD`, `AD`, `AAD`, `-M`) require **MATLAB R2024b** with `eval/matlab/SIFTflow` MEX binaries; OCR evaluation uses **Tesseract v5.4** (`chi_sim` language pack for DocReal).
 
 </details>
 

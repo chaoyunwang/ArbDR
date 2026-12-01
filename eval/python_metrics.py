@@ -49,9 +49,18 @@ def compute_msssim_matlab_equiv(pred_gray: np.ndarray, gt_gray: np.ndarray) -> f
     return float(np.dot(MS_SSIM_WEIGHTS, np.array(scores, dtype=np.float64)))
 
 
+def _imread_color(path: str) -> np.ndarray:
+    img = cv2.imread(path, cv2.IMREAD_COLOR)
+    if img is None and os.path.isfile(path):
+        img = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        raise FileNotFoundError(f"Could not read image '{path}'")
+    return img
+
+
 def _eval_pair_python(pred_path: str, gt_path: str, masked: bool, raft_model) -> Dict[str, float]:
-    rimg_bgr = cv2.imread(gt_path, cv2.IMREAD_COLOR)
-    ximg_bgr = cv2.imread(pred_path, cv2.IMREAD_COLOR)
+    rimg_bgr = _imread_color(gt_path)
+    ximg_bgr = _imread_color(pred_path)
     rimg = cv2.cvtColor(rimg_bgr, cv2.COLOR_BGR2GRAY)
     ximg = cv2.cvtColor(ximg_bgr, cv2.COLOR_BGR2GRAY)
 

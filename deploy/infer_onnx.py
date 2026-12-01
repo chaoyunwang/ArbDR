@@ -282,6 +282,8 @@ def main() -> None:
 
     for img_path, rel_dir in tqdm(items, desc="ArbDR ONNX CPU"):
         img_bgr = cv2.imread(str(img_path), cv2.IMREAD_COLOR)
+        if img_bgr is None and img_path.is_file():
+            img_bgr = cv2.imdecode(np.fromfile(str(img_path), dtype=np.uint8), cv2.IMREAD_COLOR)
         if img_bgr is None:
             continue
         res = engine.rectify(
@@ -293,7 +295,11 @@ def main() -> None:
         )
         dst_dir = out_dir / rel_dir
         dst_dir.mkdir(parents=True, exist_ok=True)
-        cv2.imwrite(str(dst_dir / f"{_clean_stem(img_path.name)}.png"), res["rectified_bgr"])
+        out_png = dst_dir / f"{_clean_stem(img_path.name)}.png"
+        if not cv2.imwrite(str(out_png), res["rectified_bgr"]):
+            ok, buf = cv2.imencode(".png", res["rectified_bgr"])
+            if ok:
+                buf.tofile(str(out_png))
         timings.append(res["timing_ms"])
         iters_all.append(res["iters_used"])
 

@@ -46,6 +46,23 @@ def clean_output_stem(filename: str) -> str:
     return stem
 
 
+def _imread_bgr(path: Path) -> Optional[np.ndarray]:
+    """Read image with fallback for non-ASCII paths on Windows."""
+    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if img is None and path.is_file():
+        img = cv2.imdecode(np.fromfile(str(path), dtype=np.uint8), cv2.IMREAD_COLOR)
+    return img
+
+
+def _imwrite_image(path: Path, img_bgr: np.ndarray) -> None:
+    """Write image with fallback for non-ASCII paths on Windows."""
+    if not cv2.imwrite(str(path), img_bgr):
+        ok, buf = cv2.imencode(path.suffix or ".png", img_bgr)
+        if not ok:
+            raise RuntimeError(f"Failed to encode output image '{path}'")
+        buf.tofile(str(path))
+
+
 def _safe_unwarp_highres(
     warped_tensor: torch.Tensor,
     point_positions: torch.Tensor,
@@ -342,7 +359,7 @@ def main() -> None:
 
     total_iters = 0
     for img_path, rel_dir in tqdm(items, desc="ArbDR Inference"):
-        img_bgr = cv2.imread(str(img_path), cv2.IMREAD_COLOR)
+        img_bgr = _imread_bgr(img_path)
         if img_bgr is None:
             print(f"[WARN] Failed to read {img_path}, skipping.")
             continue
@@ -365,7 +382,7 @@ def main() -> None:
         target_dir.mkdir(parents=True, exist_ok=True)
         out_stem = clean_output_stem(img_path.name)
         out_png = target_dir / f"{out_stem}.png"
-        cv2.imwrite(str(out_png), res["rectified_bgr"])
+        _imwrite_image(out_png, res["rectified_bgr"])
         if args.save_grid:
             np.save(str(target_dir / f"{out_stem}.npy"), res["grid_2d"])
 

@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from arbdr.model import load_arbdr_model
-from infer import clean_output_stem, collect_images, rectify_image_array
+from infer import _imread_bgr, _imwrite_image, clean_output_stem, collect_images, rectify_image_array
 
 
 def _make_comparison(images, labels, target_h: int = 640) -> np.ndarray:
@@ -53,7 +53,7 @@ def main() -> None:
         raise FileNotFoundError(f"No images found at '{args.input}'")
 
     for img_path, _ in items:
-        img_bgr = cv2.imread(str(img_path), cv2.IMREAD_COLOR)
+        img_bgr = _imread_bgr(img_path)
         if img_bgr is None:
             continue
         res = rectify_image_array(
@@ -63,19 +63,19 @@ def main() -> None:
             return_intermediates=args.save_stages,
         )
         stem = clean_output_stem(img_path.name)
-        cv2.imwrite(str(out_dir / f"{stem}_rectified.png"), res["rectified_bgr"])
+        _imwrite_image(out_dir / f"{stem}_rectified.png", res["rectified_bgr"])
         print(f"[{img_path.name}] -> {stem}_rectified.png (F-Net iterations: {res['iters_used']})")
 
         if args.save_stages:
             if res["stage1_bgr"] is not None:
-                cv2.imwrite(str(out_dir / f"{stem}_stage1_affine.png"), res["stage1_bgr"])
+                _imwrite_image(out_dir / f"{stem}_stage1_affine.png", res["stage1_bgr"])
             if res["stage2_bgr"] is not None:
-                cv2.imwrite(str(out_dir / f"{stem}_stage2_coarse.png"), res["stage2_bgr"])
+                _imwrite_image(out_dir / f"{stem}_stage2_coarse.png", res["stage2_bgr"])
             comp = _make_comparison(
                 [img_bgr, res["stage1_bgr"], res["stage2_bgr"], res["rectified_bgr"]],
                 ["Input", "Stage1: L-Net (O_0)", "Stage2: C-Net (O_1)", f"Final: F-Net ({res['iters_used']} iters)"],
             )
-            cv2.imwrite(str(out_dir / f"{stem}_comparison.png"), comp)
+            _imwrite_image(out_dir / f"{stem}_comparison.png", comp)
 
 
 if __name__ == "__main__":

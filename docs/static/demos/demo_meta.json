@@ -1,197 +1,228 @@
 {
-  "bg_lotto": {
-    "key": "bg_lotto",
+  "bg_ufo": {
+    "key": "bg_ufo",
     "category": "large_bg",
     "category_label": "Large Cluttered Background",
-    "title": "LOTTO Receipt on Gravel Soil",
-    "short_label": "LOTTO 65% BG",
-    "dataset": "WarpDoc (random)",
-    "regime_badge": "65% Background · WarpDoc",
-    "description": "Crumpled receipt occupying only 35% of the frame over rough soil and rocks; L-Net crops background clutter before C/F-Net flatten creases.",
-    "doc_area": 0.347,
-    "bg_pct": 65,
-    "width": 825,
-    "height": 1100,
-    "iters_used": 2,
-    "num_lines": 168,
-    "stop_reason": "converged",
-    "entropy_trace": [
-      {
-        "iter": 0,
-        "entropy": 1.9825,
-        "accepted": true
-      },
-      {
-        "iter": 1,
-        "entropy": 1.7857,
-        "accepted": true
-      },
-      {
-        "iter": 2,
-        "entropy": 1.7585,
-        "accepted": true
-      },
-      {
-        "iter": 3,
-        "entropy": 1.7917,
-        "accepted": false
-      }
-    ],
-    "timing_ms": {
-      "lnet_ms": 141.0,
-      "cnet_ms": 128.57,
-      "fnet_ms": 1084.28,
-      "remap_ms": 71.58,
-      "total_ms": 1580.09
-    }
-  },
-  "bg_fold": {
-    "key": "bg_fold",
-    "category": "large_bg",
-    "category_label": "Large Cluttered Background",
-    "title": "Creased Map Sheet in Kitchen Basket",
-    "short_label": "Basket Fold",
-    "dataset": "WarpDoc (fold)",
-    "regime_badge": "54% Background · Fold",
-    "description": "Deeply folded map paper inside a busy red plastic basket with surrounding clutter; L-Net + C-Net isolate and iron out sharp fold ridges.",
-    "doc_area": 0.457,
-    "bg_pct": 54,
-    "width": 825,
-    "height": 1100,
-    "iters_used": 2,
-    "num_lines": 424,
-    "stop_reason": "converged",
-    "entropy_trace": [
-      {
-        "iter": 0,
-        "entropy": 0.8358,
-        "accepted": true
-      },
-      {
-        "iter": 1,
-        "entropy": 0.7643,
-        "accepted": true
-      },
-      {
-        "iter": 2,
-        "entropy": 0.7487,
-        "accepted": true
-      },
-      {
-        "iter": 3,
-        "entropy": 0.7678,
-        "accepted": false
-      }
-    ],
-    "timing_ms": {
-      "lnet_ms": 127.23,
-      "cnet_ms": 131.32,
-      "fnet_ms": 1172.96,
-      "remap_ms": 76.78,
-      "total_ms": 1615.94
-    }
-  },
-  "bg_time": {
-    "key": "bg_time",
-    "category": "large_bg",
-    "category_label": "Large Cluttered Background",
-    "title": "Handheld TIME Page (Extreme Tilt)",
-    "short_label": "TIME Tilt",
+    "title": "Handheld TIME Page in Parking Garage",
+    "short_label": "TIME UFO (57% BG)",
     "dataset": "WarpDoc (perspective)",
-    "regime_badge": "49% Background · Perspective",
-    "description": "Held in hand at an extreme oblique viewpoint over a tiled floor; L-Net normalizes aspect scale via SVD before fine text alignment.",
-    "doc_area": 0.505,
-    "bg_pct": 49,
+    "regime_badge": "57% Background · WarpDoc",
+    "description": "Magazine page held at steep 3D tilt in front of overhead parking-lot concrete (57% background); L-Net isolates and normalizes the page cleanly.",
+    "doc_area": 0.43,
+    "bg_pct": 57,
+    "width": 825,
+    "height": 1100,
+    "iters_used": 1,
+    "num_lines": 235,
+    "stop_reason": "converged",
+    "entropy_trace": [
+      {
+        "iter": 0,
+        "entropy": 0.6266,
+        "accepted": true
+      },
+      {
+        "iter": 1,
+        "entropy": 0.6124,
+        "accepted": true
+      },
+      {
+        "iter": 2,
+        "entropy": 0.6361,
+        "accepted": false
+      }
+    ],
+    "timing_ms": {
+      "lnet_ms": 390.82,
+      "cnet_ms": 218.79,
+      "fnet_ms": 3178.44,
+      "remap_ms": 118.8,
+      "total_ms": 4188.67
+    }
+  },
+  "bg_chronicle": {
+    "key": "bg_chronicle",
+    "category": "large_bg",
+    "category_label": "Large Cluttered Background",
+    "title": "Academic Page Over Newspaper Display (Fig. 6)",
+    "short_label": "Chronicle (0-Iter)",
+    "dataset": "WarpDoc (rotate)",
+    "regime_badge": "44% Competing Text BG · Auto-Stop 0",
+    "description": "Tilted table-and-columns page photographed over bold red display text (Fig. 6c1); C-Net converges directly at H_align = 0.580° so F-Net stops at 0 iters.",
+    "doc_area": 0.557,
+    "bg_pct": 44,
+    "width": 825,
+    "height": 1100,
+    "iters_used": 0,
+    "num_lines": 691,
+    "stop_reason": "converged",
+    "entropy_trace": [
+      {
+        "iter": 0,
+        "entropy": 0.5796,
+        "accepted": true
+      },
+      {
+        "iter": 1,
+        "entropy": 0.5811,
+        "accepted": false
+      }
+    ],
+    "timing_ms": {
+      "lnet_ms": 213.83,
+      "cnet_ms": 209.72,
+      "fnet_ms": 627.78,
+      "remap_ms": 101.41,
+      "total_ms": 1382.02
+    }
+  },
+  "bg_rsp": {
+    "key": "bg_rsp",
+    "category": "large_bg",
+    "category_label": "Large Cluttered Background",
+    "title": "RSP Journal Sheet Outdoors on Slab '27' (Fig. 7)",
+    "short_label": "RSP Journal (52% BG)",
+    "dataset": "WarpDoc (random)",
+    "regime_badge": "52% Outdoor BG · 2 Iters",
+    "description": "Curled journal page resting over labeled concrete and foliage (Fig. 7 Row 1); 2 adaptive F-Net steps reduce H_align by 27.4%.",
+    "doc_area": 0.48,
+    "bg_pct": 52,
     "width": 825,
     "height": 1100,
     "iters_used": 2,
-    "num_lines": 341,
+    "num_lines": 366,
     "stop_reason": "converged",
     "entropy_trace": [
       {
         "iter": 0,
-        "entropy": 1.1158,
+        "entropy": 1.2309,
         "accepted": true
       },
       {
         "iter": 1,
-        "entropy": 0.9257,
+        "entropy": 0.9258,
         "accepted": true
       },
       {
         "iter": 2,
-        "entropy": 0.9068,
+        "entropy": 0.8941,
         "accepted": true
       },
       {
         "iter": 3,
-        "entropy": 0.9183,
+        "entropy": 0.8909,
         "accepted": false
       }
     ],
     "timing_ms": {
-      "lnet_ms": 129.36,
-      "cnet_ms": 144.03,
-      "fnet_ms": 1039.42,
-      "remap_ms": 59.79,
-      "total_ms": 1519.09
+      "lnet_ms": 232.77,
+      "cnet_ms": 188.75,
+      "fnet_ms": 1381.69,
+      "remap_ms": 108.22,
+      "total_ms": 2058.27
     }
   },
-  "inc_amex": {
-    "key": "inc_amex",
+  "inc_reboot": {
+    "key": "inc_reboot",
     "category": "incomplete",
     "category_label": "Incomplete Boundary",
-    "title": "Amex Platinum Brochure (No Boundaries)",
-    "short_label": "Amex Cut",
+    "title": "The Reboot Problem (Cut-Off Margins, Supp. Fig. 2)",
+    "short_label": "Reboot (UDIR 84)",
     "dataset": "UDIR",
-    "regime_badge": "Incomplete Boundary · UDIR",
-    "description": "Close-up partial capture with all four page margins cut off and heavy upward text arch; fails quad-based methods cleanly solved by ArbDR.",
-    "doc_area": 1.244,
+    "regime_badge": "Incomplete Boundary · 2 Iters",
+    "description": "Close-up article with cropped margins and strong downward warp in the lower paragraphs (Supp. Fig. 2 Row 2); 2 adaptive steps straighten every line.",
+    "doc_area": 1.261,
     "bg_pct": 0,
-    "width": 1100,
-    "height": 689,
+    "width": 764,
+    "height": 1100,
     "iters_used": 2,
-    "num_lines": 169,
+    "num_lines": 491,
     "stop_reason": "converged",
     "entropy_trace": [
       {
         "iter": 0,
-        "entropy": 2.203,
+        "entropy": 1.2268,
         "accepted": true
       },
       {
         "iter": 1,
-        "entropy": 1.9359,
+        "entropy": 1.0731,
         "accepted": true
       },
       {
         "iter": 2,
-        "entropy": 1.9139,
+        "entropy": 1.0436,
         "accepted": true
       },
       {
         "iter": 3,
-        "entropy": 1.9133,
+        "entropy": 1.0553,
         "accepted": false
       }
     ],
     "timing_ms": {
-      "lnet_ms": 127.39,
-      "cnet_ms": 140.39,
-      "fnet_ms": 996.9,
-      "remap_ms": 72.85,
-      "total_ms": 1435.76
+      "lnet_ms": 196.65,
+      "cnet_ms": 168.52,
+      "fnet_ms": 2039.99,
+      "remap_ms": 89.75,
+      "total_ms": 2669.26
     }
   },
-  "inc_magazine": {
-    "key": "inc_magazine",
+  "inc_camera": {
+    "key": "inc_camera",
     "category": "incomplete",
     "category_label": "Incomplete Boundary",
-    "title": "Chinese OTT TV Guide (Cut-Off Margins)",
-    "short_label": "OTT Mag",
+    "title": "Imaging Technology Article (No Page Borders)",
+    "short_label": "Camera (UDIR 38)",
     "dataset": "UDIR",
-    "regime_badge": "Incomplete Boundary · CN",
-    "description": "Partial Chinese magazine layout missing bottom/side paper borders; canonical affine framing preserves reading columns without border hallucination.",
+    "regime_badge": "Incomplete Boundary · 2 Iters",
+    "description": "Two-column magazine spread missing all four outer page corners; foreground grid estimation preserves natural column aspect ratio.",
+    "doc_area": 1.218,
+    "bg_pct": 0,
+    "width": 821,
+    "height": 958,
+    "iters_used": 2,
+    "num_lines": 214,
+    "stop_reason": "converged",
+    "entropy_trace": [
+      {
+        "iter": 0,
+        "entropy": 1.5242,
+        "accepted": true
+      },
+      {
+        "iter": 1,
+        "entropy": 1.35,
+        "accepted": true
+      },
+      {
+        "iter": 2,
+        "entropy": 1.333,
+        "accepted": true
+      },
+      {
+        "iter": 3,
+        "entropy": 1.3364,
+        "accepted": false
+      }
+    ],
+    "timing_ms": {
+      "lnet_ms": 143.15,
+      "cnet_ms": 137.68,
+      "fnet_ms": 1123.15,
+      "remap_ms": 54.02,
+      "total_ms": 1573.69
+    }
+  },
+  "inc_ott": {
+    "key": "inc_ott",
+    "category": "incomplete",
+    "category_label": "Incomplete Boundary",
+    "title": "Chinese Tech Magazine (Fig. 3 Reference Case)",
+    "short_label": "CN Mag (UDIR 111)",
+    "dataset": "UDIR",
+    "regime_badge": "Incomplete Boundary · CN · 2 Iters",
+    "description": "Chinese multi-column article featured in Fig. 3 of the paper; extracted LSD text rules guide unsupervised F-Net stopping without border cues.",
     "doc_area": 1.198,
     "bg_pct": 0,
     "width": 984,
@@ -222,154 +253,149 @@
       }
     ],
     "timing_ms": {
-      "lnet_ms": 173.38,
-      "cnet_ms": 168.72,
-      "fnet_ms": 1101.84,
-      "remap_ms": 49.89,
-      "total_ms": 1614.2
+      "lnet_ms": 177.17,
+      "cnet_ms": 178.54,
+      "fnet_ms": 1041.79,
+      "remap_ms": 50.18,
+      "total_ms": 1551.65
     }
   },
-  "comp_door": {
-    "key": "comp_door",
+  "comp_game": {
+    "key": "comp_game",
     "category": "complete",
-    "category_label": "Complete Severe Warp",
-    "title": "Dark Crumpled Magazine (For Whom The Door Opens)",
-    "short_label": "Door Crease",
+    "category_label": "Complete Boundary",
+    "title": "Japanese Gaming Spread with Vertical & Horizontal Script",
+    "short_label": "JP Mag (DocUNet)",
     "dataset": "DocUNet",
-    "regime_badge": "Complete Boundary · DocUNet",
-    "description": "Low-contrast dark print page with a severe diagonal bend and warped border frame; restores rectangular geometry and readable columns.",
-    "doc_area": 0.872,
-    "bg_pct": 13,
-    "width": 874,
+    "regime_badge": "Complete Boundary · JP · 2 Iters",
+    "description": "Crumpled Japanese magazine page mixing dense vertical text, portrait inset photos, and dark screenshot panels.",
+    "doc_area": 0.909,
+    "bg_pct": 9,
+    "width": 897,
     "height": 1100,
     "iters_used": 2,
-    "num_lines": 550,
+    "num_lines": 208,
     "stop_reason": "converged",
     "entropy_trace": [
       {
         "iter": 0,
-        "entropy": 1.5986,
+        "entropy": 1.5515,
         "accepted": true
       },
       {
         "iter": 1,
-        "entropy": 1.3925,
+        "entropy": 1.4335,
         "accepted": true
       },
       {
         "iter": 2,
-        "entropy": 1.3321,
+        "entropy": 1.4182,
         "accepted": true
       },
       {
         "iter": 3,
-        "entropy": 1.3355,
+        "entropy": 1.4263,
         "accepted": false
       }
     ],
     "timing_ms": {
-      "lnet_ms": 143.28,
-      "cnet_ms": 145.7,
-      "fnet_ms": 1068.81,
-      "remap_ms": 72.04,
-      "total_ms": 1545.07
+      "lnet_ms": 159.11,
+      "cnet_ms": 181.64,
+      "fnet_ms": 975.08,
+      "remap_ms": 66.52,
+      "total_ms": 1519.17
     }
   },
-  "comp_chinese": {
-    "key": "comp_chinese",
+  "comp_gop": {
+    "key": "comp_gop",
     "category": "complete",
-    "category_label": "Complete Severe Warp",
-    "title": "Chinese Travel Contract Table (DocReal)",
-    "short_label": "CN Contract",
-    "dataset": "DocReal",
-    "regime_badge": "Complete Boundary · Table",
-    "description": "Real-world Chinese tourism contract packed with thin grid cells captured outdoors over bushes; produces crisp orthogonal table borders.",
-    "doc_area": 0.738,
-    "bg_pct": 26,
-    "width": 825,
+    "category_label": "Complete Boundary",
+    "title": "TIME Feature Page with Illustrations (Fig. 7)",
+    "short_label": "TIME GOP (Fig. 7)",
+    "dataset": "DocUNet",
+    "regime_badge": "Complete Boundary · 1 Iter",
+    "description": "Three-column magazine sheet with arched header and bottom illustration row (Fig. 7 Row 2); single adaptive step converges H_align by 14.1%.",
+    "doc_area": 0.9,
+    "bg_pct": 10,
+    "width": 935,
     "height": 1100,
     "iters_used": 1,
-    "num_lines": 287,
+    "num_lines": 535,
     "stop_reason": "converged",
     "entropy_trace": [
       {
         "iter": 0,
-        "entropy": 0.8759,
+        "entropy": 1.1184,
         "accepted": true
       },
       {
         "iter": 1,
-        "entropy": 0.6279,
+        "entropy": 0.9609,
         "accepted": true
       },
       {
         "iter": 2,
-        "entropy": 0.6419,
+        "entropy": 0.9561,
         "accepted": false
       }
     ],
     "timing_ms": {
-      "lnet_ms": 129.61,
-      "cnet_ms": 135.54,
-      "fnet_ms": 1028.88,
-      "remap_ms": 111.96,
-      "total_ms": 1559.35
+      "lnet_ms": 131.96,
+      "cnet_ms": 160.78,
+      "fnet_ms": 735.93,
+      "remap_ms": 72.84,
+      "total_ms": 1243.59
     }
   },
-  "adapt_table": {
-    "key": "adapt_table",
+  "comp_charts": {
+    "key": "comp_charts",
     "category": "complete",
-    "category_label": "Complete Severe Warp",
-    "title": "Curved Scientific Table (4 Adaptive Iterations)",
-    "short_label": "Table 4-Iter",
-    "dataset": "WarpDoc (curved)",
-    "regime_badge": "4 Adaptive Iters · H_align -41%",
-    "description": "Dense wavy data table on dark purple foliage requiring 4 adaptive F-Net steps; Line Entropy H_align drops monotonically from 1.887° to 1.110° before auto-stopping.",
-    "doc_area": 0.648,
-    "bg_pct": 35,
+    "category_label": "Complete Boundary",
+    "title": "Crumpled Multi-Chart Scientific Paper (3 Adaptive Iters)",
+    "short_label": "Charts (3 Iters)",
+    "dataset": "WarpDoc (random)",
+    "regime_badge": "59% BG + Crumpled · 3 Iters",
+    "description": "Paper sheet with strong internal folds on brick/gravel (Supp. Fig. 2 Row 4); runs 3 adaptive F-Net steps as bar-chart axes and captions snap flat.",
+    "doc_area": 0.409,
+    "bg_pct": 59,
     "width": 825,
     "height": 1100,
-    "iters_used": 4,
-    "num_lines": 456,
+    "iters_used": 3,
+    "num_lines": 349,
     "stop_reason": "converged",
     "entropy_trace": [
       {
         "iter": 0,
-        "entropy": 1.8867,
+        "entropy": 1.4831,
         "accepted": true
       },
       {
         "iter": 1,
-        "entropy": 1.325,
+        "entropy": 1.2573,
         "accepted": true
       },
       {
         "iter": 2,
-        "entropy": 1.1654,
+        "entropy": 1.1408,
         "accepted": true
       },
       {
         "iter": 3,
-        "entropy": 1.1531,
+        "entropy": 1.1223,
         "accepted": true
       },
       {
         "iter": 4,
-        "entropy": 1.1094,
-        "accepted": true
-      },
-      {
-        "iter": 5,
-        "entropy": 1.1232,
+        "entropy": 1.137,
         "accepted": false
       }
     ],
     "timing_ms": {
-      "lnet_ms": 162.67,
-      "cnet_ms": 191.79,
-      "fnet_ms": 2329.86,
-      "remap_ms": 67.49,
-      "total_ms": 2925.11
+      "lnet_ms": 137.16,
+      "cnet_ms": 164.6,
+      "fnet_ms": 1533.42,
+      "remap_ms": 68.29,
+      "total_ms": 2019.81
     }
   }
 }

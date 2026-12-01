@@ -4,135 +4,131 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ArbDR: Cascaded Robust Rectification for Arbitrary Document Images (IEEE TMM 2026)</title>
-  <meta name="description" content="Official project page and live CPU ONNX inference studio for ArbDR (IEEE Transactions on Multimedia 2026)." />
+  <meta name="description" content="Official project page, reproducible evaluation guide, and CPU ONNX demo for ArbDR (IEEE Transactions on Multimedia, 2026)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="static/style.css" />
 </head>
 <body>
 
-  <!-- Minimal Top Navigation -->
+  <!-- Top Navigation -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="wordmark">ArbDR <span>TMM 2026</span></a>
+      <a href="#top" class="brand">ArbDR <span>IEEE TMM 2026</span></a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
-        <a href="#cases">Cases</a>
+        <a href="#cases">Visuals</a>
         <a href="#results">Results</a>
-        <a href="#demo" class="nav-cta">Live Demo</a>
-        <a href="#usage">Usage</a>
-        <a href="#cite">Cite</a>
+        <a href="#demo" class="nav-primary">Demo</a>
+        <a href="#usage">Code</a>
+        <a href="#cite">BibTeX</a>
       </nav>
     </div>
   </header>
 
-  <!-- Section 1: Centered Editorial Masthead & Optical Hero -->
-  <section id="top" class="hero">
+  <!-- Paper Masthead & Teaser -->
+  <section id="top" class="paper-header">
     <div class="container">
-      <div class="masthead">
-        <div class="venue-eyebrow">IEEE Transactions on Multimedia · 2026 · DOI: 10.1109/TMM.2026.3689432</div>
-        <h1 class="hero-title">Cascaded Robust Rectification for Arbitrary Document Images</h1>
+      <div class="title-block">
+        <div class="venue-line">IEEE Transactions on Multimedia (TMM), 2026 · DOI: 10.1109/TMM.2026.3689432</div>
+        <h1 class="paper-title">Cascaded Robust Rectification for Arbitrary Document Images</h1>
 
-        <p class="hero-authors">
-          <a class="author-link" href="https://chaoyunwang.github.io/" target="_blank" rel="noopener">Chaoyun Wang</a><sup>1</sup>,
-          <a class="author-link" href="https://caiguijiang.github.io/authors/quanxinhuang/" target="_blank" rel="noopener">Quanxin Huang</a><sup>1</sup>,
-          <a class="author-link" href="https://jdily.github.io/" target="_blank" rel="noopener">I-Chao Shen</a><sup>2</sup>,
-          <a class="author-link" href="https://www-ui.is.s.u-tokyo.ac.jp/~takeo/" target="_blank" rel="noopener">Takeo Igarashi</a><sup>2</sup>,
-          <a class="author-link" href="https://gr.xjtu.edu.cn/nnzheng/en/index.htm" target="_blank" rel="noopener">Nanning Zheng</a><sup>1</sup>, and
-          <a class="author-link" href="https://caiguijiang.github.io/" target="_blank" rel="noopener">Caigui Jiang</a><sup>1*</sup>
+        <p class="authors-line">
+          <a href="https://chaoyunwang.github.io/" target="_blank" rel="noopener">Chaoyun Wang</a><sup>1</sup>,
+          <a href="https://caiguijiang.github.io/authors/quanxinhuang/" target="_blank" rel="noopener">Quanxin Huang</a><sup>1</sup>,
+          <a href="https://jdily.github.io/" target="_blank" rel="noopener">I-Chao Shen</a><sup>2</sup>,
+          <a href="https://www-ui.is.s.u-tokyo.ac.jp/~takeo/" target="_blank" rel="noopener">Takeo Igarashi</a><sup>2</sup>,
+          <a href="https://gr.xjtu.edu.cn/nnzheng/en/index.htm" target="_blank" rel="noopener">Nanning Zheng</a><sup>1</sup>, and
+          <a href="https://caiguijiang.github.io/" target="_blank" rel="noopener">Caigui Jiang</a><sup>1*</sup>
         </p>
 
-        <p class="hero-affil">
-          <sup>1</sup>Institute of Artificial Intelligence and Robotics, Xi'an Jiaotong University
-          &nbsp;&nbsp;·&nbsp;&nbsp;
-          <sup>2</sup>The University of Tokyo
-          &nbsp;&nbsp;·&nbsp;&nbsp;
+        <p class="affil-line">
+          <sup>1</sup>Xi'an Jiaotong University &nbsp;&nbsp;·&nbsp;&nbsp;
+          <sup>2</sup>The University of Tokyo &nbsp;&nbsp;·&nbsp;&nbsp;
           <sup>*</sup>Corresponding Author
         </p>
 
-        <div class="resource-bar">
-          <a class="pill-btn" href="https://doi.org/10.1109/TMM.2026.3689432" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <div class="action-links">
+          <a class="btn btn-dark" href="https://doi.org/10.1109/TMM.2026.3689432" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
             Paper (IEEE)
           </a>
-          <a class="pill-btn" href="https://arxiv.org/abs/2511.23150" target="_blank" rel="noopener">
+          <a class="btn btn-dark" href="https://arxiv.org/abs/2511.23150" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             arXiv
           </a>
-          <a class="pill-btn" href="https://github.com/chaoyunwang/ArbDR" target="_blank" rel="noopener">
+          <a class="btn btn-dark" href="https://github.com/chaoyunwang/ArbDR" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            Code
+            GitHub
           </a>
-          <a class="pill-btn primary" href="#demo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            Live CPU Demo
+          <a class="btn" href="https://huggingface.co/Chao-Yun/ArbDR" target="_blank" rel="noopener">
+            Weights (HF)
           </a>
-          <a class="pill-btn" href="https://pan.baidu.com/s/1aI7WpmOU8YjXGtkneknCSw?pwd=mdqd" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <a class="btn btn-blue" href="#demo">
+            Online Demo
+          </a>
+          <a class="btn" href="https://pan.baidu.com/s/1aI7WpmOU8YjXGtkneknCSw?pwd=mdqd" target="_blank" rel="noopener">
             Results (mdqd)
           </a>
-          <a class="pill-btn" href="#cite">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 11h-4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.667-1.333 4.333-4 5"/><path d="M19 11h-4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.667-1.333 4.333-4 5"/></svg>
+          <a class="btn" href="#cite">
             BibTeX
           </a>
         </div>
-
-        <p class="tldr-strip">
-          <strong>TL;DR</strong> — ArbDR decomposes arbitrary real-world document distortions—extreme perspective, physical folds, and local text warps—into three lightweight control-grid stages collapsed into a single high-resolution backward warp, reducing AAD error by <strong>14.1%–34.7%</strong> across six benchmarks.
-        </p>
       </div>
 
-      <!-- Optical Hero Teaser (Defaults to Large Cluttered Background: bg_lotto) -->
-      <div class="hero-teaser">
-        <div class="optical-stage">
-          <div class="curtain-frame" id="hero-curtain" tabindex="0" aria-label="Before and after rectification comparison slider">
-            <img id="hero-before-img" class="curtain-base" src="static/demos/bg_lotto_input.jpg" alt="Distorted Document Input" />
-            <div class="curtain-after">
-              <img id="hero-after-img" src="static/demos/bg_lotto_final.jpg" alt="ArbDR Rectified Output" />
-            </div>
-            <div class="curtain-divider"></div>
-            <div class="curtain-handle">↔</div>
-            <span class="curtain-tag left">Input</span>
-            <span class="curtain-tag right">ArbDR</span>
-          </div>
-        </div>
-
-        <div class="teaser-panel">
-          <div>
-            <div class="panel-eyebrow">Interactive Optical Teaser · 3 Paper Regimes</div>
-            <h2 class="teaser-heading">One Architecture for All Capture Regimes</h2>
-            <p class="teaser-copy">
-              Built for real-world document captures: <strong>heavy background clutter</strong> (e.g., 65% soil/desk), <strong>incomplete cropped boundaries</strong>, and <strong>severe physical warps</strong>. Stage 1 frames the sheet before Stage 2 unwraps folds and Stage 3 refines line entropy.
-            </p>
-            <div class="segment-pills">
-              <button class="seg-pill active" type="button" data-hero-sample="bg_lotto">1 · Large Background (65% BG)</button>
-              <button class="seg-pill" type="button" data-hero-sample="inc_amex">2 · Incomplete Boundary</button>
-              <button class="seg-pill" type="button" data-hero-sample="comp_door">3 · Complete Severe Warp</button>
-            </div>
-            <div class="hero-adapt-row">
-              <span class="hero-adapt-pill" id="hero-adapt-pill">65% Background · Auto-stopped at 2 F-Net iters · H_align: 1.983° → 1.759° (-11.3%)</span>
-              <button class="hero-try-link" id="hero-try-btn" type="button">Run live on CPU ↓</button>
+      <!-- Interactive Comparison Teaser -->
+      <div class="teaser-box">
+        <div class="teaser-grid">
+          <div class="curtain-stage">
+            <div class="curtain-frame" id="hero-curtain" tabindex="0" aria-label="Before and after comparison slider">
+              <img id="hero-before-img" class="curtain-base" src="static/demos/bg_ufo_input.jpg" alt="Distorted Document Input" />
+              <div class="curtain-after">
+                <img id="hero-after-img" src="static/demos/bg_ufo_final.jpg" alt="ArbDR Rectified Output" />
+              </div>
+              <div class="curtain-divider"></div>
+              <div class="curtain-handle">&harr;</div>
+              <span class="curtain-tag left">Input</span>
+              <span class="curtain-tag right">ArbDR</span>
             </div>
           </div>
 
-          <div class="progression-block">
-            <div class="progression-label" id="hero-stage-title">Cascaded Stages · LOTTO Receipt on Gravel Soil (Click stage to zoom)</div>
-            <div class="hero-stages">
-              <div class="hero-stage-card">
-                <img id="hero-stage-1" src="static/demos/bg_lotto_stage1.jpg" alt="Stage 1 L-Net canonical affine output" />
-                <div class="stage-num">1 · L-Net</div>
-                <div class="stage-note">Reject Clutter</div>
+          <div class="teaser-side">
+            <div>
+              <h2 class="teaser-subtitle">Representative Capture Regimes</h2>
+              <p class="teaser-caption" id="hero-regime-desc">
+                ArbDR handles arbitrary captures without paper-border detectors: large cluttered backgrounds, cropped incomplete boundaries, and severely creased sheets—resampled in a single backward pass.
+              </p>
+              <div class="seg-group" role="tablist" aria-label="Three document regimes">
+                <button class="seg-btn active" type="button" data-hero-sample="bg_ufo">Large Background (57%)</button>
+                <button class="seg-btn" type="button" data-hero-sample="inc_reboot">Incomplete Boundary</button>
+                <button class="seg-btn" type="button" data-hero-sample="comp_game">Complete Boundary</button>
               </div>
-              <div class="hero-stage-card">
-                <img id="hero-stage-2" src="static/demos/bg_lotto_stage2.jpg" alt="Stage 2 C-Net coarse unwarping output" />
-                <div class="stage-num">2 · C-Net</div>
-                <div class="stage-note">Global Unwarp</div>
+            </div>
+
+            <div class="teaser-meta-line">
+              <span id="hero-adapt-pill">57% background · 1 F-Net iter · H_align: 0.627° to 0.612°</span>
+              <button class="text-link-btn" id="hero-try-btn" type="button">Open in Online Demo</button>
+            </div>
+
+            <div>
+              <div id="hero-stage-title" style="font-size:0.8rem;font-weight:600;color:var(--ink-2);margin-bottom:6px;">
+                Intermediate Stages: Handheld TIME Page in Parking Garage
               </div>
-              <div class="hero-stage-card">
-                <img id="hero-stage-3" src="static/demos/bg_lotto_final.jpg" alt="Stage 3 F-Net adaptive final output" />
-                <div class="stage-num">3 · F-Net</div>
-                <div class="stage-note">H<sub>align</sub> Converged</div>
+              <div class="stage-mini-row">
+                <div class="stage-mini">
+                  <img id="hero-stage-1" src="static/demos/bg_ufo_stage1.jpg" alt="Stage 1 L-Net output" />
+                  <div class="stage-mini-cap">1. L-Net (Affine)</div>
+                </div>
+                <div class="stage-mini">
+                  <img id="hero-stage-2" src="static/demos/bg_ufo_stage2.jpg" alt="Stage 2 C-Net output" />
+                  <div class="stage-mini-cap">2. C-Net (Coarse)</div>
+                </div>
+                <div class="stage-mini">
+                  <img id="hero-stage-3" src="static/demos/bg_ufo_final.jpg" alt="Stage 3 F-Net final output" />
+                  <div class="stage-mini-cap">3. F-Net (Final)</div>
+                </div>
               </div>
             </div>
           </div>
@@ -141,831 +137,609 @@
     </div>
   </section>
 
-  <!-- Section 2: Method & Evaluation Protocols -->
+  <!-- Abstract -->
+  <section id="abstract" class="section">
+    <div class="container">
+      <h2 class="section-heading">Abstract</h2>
+      <p class="abstract-text">
+        Real-world document photographs exhibit coupled perspective skews, physical paper folds, and local text curvature under either heavy background clutter or cropped incomplete page boundaries—settings where boundary-dependent corner detectors and single-stage predictors frequently fail. We propose <strong>ArbDR</strong>, a three-stage cascaded rectification framework built around 45 &times; 31 control grids (8.0M parameters per stage). First, a localization network (<strong>L-Net</strong>) fits a canonical affine normalization from foreground grid predictions to reject extraneous backgrounds and stabilize aspect scale. Next, a coarse rectification network (<strong>C-Net</strong>) removes global geometric curvature and analytically maps the control grid back to original input coordinates. Finally, a lightweight fine refinement network (<strong>F-Net</strong>) iteratively composes residual grids guided by an unsupervised <strong>Axis-Aligned Line Entropy</strong> (<em>H</em><sub>align</sub>) stopping criterion, collapsing the entire cascade into a single high-resolution sampling step (~1.2 iterations on average). Across six benchmarks (DocUNet, UDIR, WarpDoc, WarpDoc-Crop, DIR300, DocReal), ArbDR reduces AAD error by <strong>14.1%–34.7%</strong> over prior methods. We also release two evaluation protocols: masked geometric metrics (<strong>AD-M / AAD-M</strong>) for partial pages and RAFT-aligned OCR metrics (<strong>ACER / AED</strong>).
+      </p>
+    </div>
+  </section>
+
+  <!-- Method & Adaptive Stopping -->
   <section id="method" class="section">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Architecture & Protocols</div>
-          <h2 class="section-title">Three-Stage Cascaded Pipeline</h2>
-          <p class="section-desc">
-            Each stage predicts a compact 45 × 31 control grid with only 8.0M parameters, analytically composed so the original image is resampled once without multi-stage blur.
-          </p>
-        </div>
-      </div>
+      <h2 class="section-heading">Method</h2>
+      <p class="section-sub">
+        Three cascaded control-grid stages analytically composed into a single backward image warp without intermediate resampling blur.
+      </p>
 
-      <figure class="paper-figure" style="margin:0;">
+      <figure class="paper-figure">
         <img src="static/figures/fig2_pipeline.png" alt="Figure 2: ArbDR three-stage cascaded framework" />
         <figcaption class="fig-cap">
-          <strong>Fig. 2 — Cascaded Rectification Pipeline.</strong> L-Net predicts an affine normalization <em>A</em> into canonical view O₀, C-Net removes coarse curvature and pulls the grid back via D₁ = G₁ · A⁻¹, and F-Net refines content alignment until Axis-Aligned Line Entropy H<sub>align</sub> converges.
+          <strong>Fig. 2. Overview of ArbDR.</strong> L-Net predicts foreground grid points inside the document region to compute canonical affine normalization <em>A</em> and intermediate view O<sub>0</sub>. C-Net rectifies global warps on O<sub>0</sub> and transforms its grid back via D<sub>1</sub> = G<sub>1</sub> &middot; A<sup>&minus;1</sup>. F-Net iteratively composes residual grids D<sub>m+1</sub> = D<sub>m</sub> &triangleleft; G<sub>m+1</sub> until Axis-Aligned Line Entropy <em>H</em><sub>align</sub> converges.
         </figcaption>
       </figure>
 
-      <div class="hairline-stages">
-        <div class="hairline-stage">
-          <div class="idx">01 · L-Net (Background & Boundary Agnostic)</div>
-          <h3>Canonical Affine Alignment</h3>
-          <p>Unlike corner detectors that fail when edges are cut off or backgrounds exceed 60%, L-Net predicts a foreground control grid inside valid paper regions and projects it into affine transform A = S<sub>norm</sub> · A<sub>init</sub> via SVD—cropping clutter while preserving text aspect scale.</p>
+      <div class="stage-desc-grid">
+        <div class="stage-desc-card">
+          <h3>Stage 1: L-Net (Canonical Affine)</h3>
+          <p>Predicts foreground 45 &times; 31 grid coordinates and projects points inside valid boundaries into A = S<sub>norm</sub> &middot; A<sub>init</sub>, suppressing up to 65% background clutter while handling cropped incomplete margins.</p>
         </div>
-        <div class="hairline-stage">
-          <div class="idx">02 · C-Net (Global Geometry)</div>
-          <h3>Coarse Shape Unwarping</h3>
-          <p>Operates solely in canonical view O₀ to flatten large-scale folds, curls, and perspective skews, then analytically pulls its 45 × 31 control grid back to raw input coordinates (D₁ = G₁ · A⁻¹) so no intermediate interpolation degrades resolution.</p>
+        <div class="stage-desc-card">
+          <h3>Stage 2: C-Net (Coarse Unwarping)</h3>
+          <p>Operates on normalized view O<sub>0</sub> to unwind strong curls and physical folds, then pulls the predicted control grid back to native image coordinates via inverse affine transformation.</p>
         </div>
-        <div class="hairline-stage">
-          <div class="idx">03 · F-Net (Adaptive Line Entropy)</div>
-          <h3>Self-Halting Content Refinement</h3>
-          <p>Composes residual grids D<sub>m+1</sub> = D<sub>m</sub> ◁ G<sub>m+1</sub> onto a single final remap. Unsupervised Axis-Aligned Line Entropy H<sub>align</sub> tracks tracked LSD text/table edges at every step and halts automatically once alignment converges (~1.2 iters avg.).</p>
+        <div class="stage-desc-card">
+          <h3>Stage 3: F-Net (Adaptive Refinement)</h3>
+          <p>Refines local text-line alignment in 1–5 steps and terminates automatically once RBF-tracked LSD line orientation dispersion <em>H</em><sub>align</sub> stops decreasing by &tau; = 0.99.</p>
         </div>
       </div>
 
-      <!-- Adaptive Stopping Criterion Interactive Spotlight -->
-      <div class="adaptive-spotlight" id="adaptive-spotlight">
-        <div class="spotlight-head">
-          <div>
-            <div class="panel-eyebrow" style="color:var(--accent);">Key Innovation · Unsupervised Adaptive Stopping (H<sub>align</sub>)</div>
-            <h3 class="spotlight-title">Why Fixed Iterations Fail — and How Line Entropy Halts Automatically</h3>
-            <p class="spotlight-sub">
-              Too few iterations leave heavy warps curved, while too many iterations over-warp clean layouts and inflate distortion (Table IV: Fixed 5-iter LD jumps 9.135 → 11.071). ArbDR measures foreground line-angle dispersion H<sub>align</sub> via RBF tracking and adapts step count per image.
-            </p>
+      <!-- Adaptive Stopping Subsection -->
+      <div class="subsection" id="adaptive-spotlight">
+        <div class="subsection-head">
+          <h3 class="subsection-title">Adaptive Stopping Criterion (Axis-Aligned Line Entropy <em>H</em><sub>align</sub>)</h3>
+          <div class="seg-group" role="tablist" aria-label="Select adaptive example">
+            <button type="button" class="seg-btn active" data-adapt-case="comp_charts">Case A: Crumpled Paper (Stops @ Iter 3)</button>
+            <button type="button" class="seg-btn" data-adapt-case="inc_reboot">Case B: Incomplete Page (Stops @ Iter 2)</button>
           </div>
-          <button type="button" class="spotlight-play-btn" id="adapt-play-btn">▶ Play Progression</button>
         </div>
 
-        <div class="spotlight-grid">
-          <div>
-            <div class="adapt-step-pills" role="tablist" aria-label="Adaptive iteration steps">
-              <button type="button" class="adapt-step-btn" data-adapt-step="0">Iter 0 (C-Net)</button>
-              <button type="button" class="adapt-step-btn" data-adapt-step="1">Iter 1</button>
-              <button type="button" class="adapt-step-btn" data-adapt-step="2">Iter 2</button>
-              <button type="button" class="adapt-step-btn" data-adapt-step="3">Iter 3</button>
-              <button type="button" class="adapt-step-btn active" data-adapt-step="4">Iter 4 (Auto-Stop)</button>
-            </div>
-            <div class="adapt-visual-box">
-              <img id="adapt-step-img" src="static/demos/adapt_table_iter4.jpg" alt="Adaptive F-Net Iteration 4 on Curved Table" />
-              <div class="adapt-readout" id="adapt-step-readout">
-                <strong>Step 4 / 4 (Accepted → Converged):</strong> H<sub>align</sub> = <strong>1.109°</strong> (−41.2% vs C-Net). Step 5 rebounds to 1.123° ≥ 0.99×1.109° → <strong>Auto-Stopped</strong>.
+        <div class="adapt-box">
+          <div class="adapt-grid">
+            <div>
+              <div class="adapt-controls">
+                <div class="seg-group" id="adapt-step-pills" role="tablist" aria-label="Iteration step"></div>
+                <button type="button" class="btn" id="adapt-play-btn" style="padding:4px 11px;font-size:0.78rem;">Play Steps</button>
               </div>
-            </div>
-          </div>
-
-          <div>
-            <div class="adapt-chart-wrap">
-              <div class="adapt-chart-title">
-                <span>Measured H<sub>align</sub> Trajectory (Lower = Straighter Lines)</span>
-                <div class="adapt-legend">
-                  <span><i class="legend-dot" style="background:#b93822;"></i> Severe Table (Stops @ 4)</span>
-                  <span><i class="legend-dot" style="background:#0d6e6e;"></i> Moderate Contract (Stops @ 1)</span>
+              <div class="adapt-dual-view">
+                <div class="adapt-panel">
+                  <div class="adapt-panel-label">Zoomed Horizontal Guide Strip (Compare text &amp; axis straightness against blue rules)</div>
+                  <img id="adapt-crop-img" class="crop-step-img" src="static/demos/comp_charts_crop3.jpg" alt="Zoomed horizontal comparison strip" />
+                </div>
+                <div class="adapt-panel">
+                  <div class="adapt-panel-label">Full Page State</div>
+                  <img id="adapt-full-img" class="full-step-img" src="static/demos/comp_charts_iter3.jpg" alt="Full page iteration snapshot" />
+                </div>
+                <div class="adapt-readout" id="adapt-step-readout">
+                  Step 3 (Final Accepted): H_align = 1.122 deg (-24.3% vs C-Net). Next step rebounds to 1.137 deg; halted automatically.
                 </div>
               </div>
-
-              <svg class="adapt-chart-svg" viewBox="0 0 460 232" role="img" aria-label="Adaptive Line Entropy convergence plot">
-                <!-- Grid & Axes -->
-                <line x1="48" y1="40" x2="432" y2="40" stroke="#e3dfd6" stroke-dasharray="3 3" />
-                <line x1="48" y1="88" x2="432" y2="88" stroke="#e3dfd6" stroke-dasharray="3 3" />
-                <line x1="48" y1="137" x2="432" y2="137" stroke="#e3dfd6" stroke-dasharray="3 3" />
-                <line x1="48" y1="185" x2="432" y2="185" stroke="#c8c2b6" />
-                <line x1="48" y1="30" x2="48" y2="185" stroke="#c8c2b6" />
-
-                <!-- Y-axis ticks -->
-                <text x="40" y="44" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">2.0°</text>
-                <text x="40" y="92" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">1.5°</text>
-                <text x="40" y="141" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">1.0°</text>
-                <text x="40" y="189" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">0.5°</text>
-
-                <!-- X-axis ticks -->
-                <text x="68" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">C-Net</text>
-                <text x="138" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">Iter 1</text>
-                <text x="208" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">Iter 2</text>
-                <text x="278" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">Iter 3</text>
-                <text x="348" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">Iter 4</text>
-                <text x="418" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">Iter 5</text>
-
-                <!-- DocReal Moderate Curve: [0.8759, 0.6279, (rejected 0.6419)] -->
-                <polyline points="68,148.7 138,172.6" fill="none" stroke="#0d6e6e" stroke-width="2.5" />
-                <line x1="138" y1="172.6" x2="208" y2="171.3" stroke="#0d6e6e" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.65" />
-                <circle cx="68" cy="148.7" r="4.5" fill="#0d6e6e" />
-                <circle cx="138" cy="172.6" r="5" fill="#0d6e6e" />
-                <circle cx="208" cy="171.3" r="4.5" fill="#f9f8f5" stroke="#0d6e6e" stroke-width="2" />
-                <text x="138" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d6e6e">0.63° Stop</text>
-                <text x="215" y="175" font-family="JetBrains Mono, monospace" font-size="9" fill="#0d6e6e" opacity="0.85">0.64° ✕</text>
-
-                <!-- WarpDoc 0021 Severe Curve: [1.8867, 1.325, 1.1654, 1.1531, 1.1094, (rejected 1.1232)] -->
-                <polyline points="68,51.0 138,105.3 208,120.7 278,121.9 348,126.1" fill="none" stroke="#b93822" stroke-width="2.8" />
-                <line x1="348" y1="126.1" x2="418" y2="124.8" stroke="#b93822" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.65" />
-                <circle cx="68" cy="51.0" r="4.5" fill="#b93822" />
-                <circle cx="138" cy="105.3" r="4.5" fill="#b93822" />
-                <circle cx="208" cy="120.7" r="4.5" fill="#b93822" />
-                <circle cx="278" cy="121.9" r="4.5" fill="#b93822" />
-                <circle cx="348" cy="126.1" r="5" fill="#b93822" />
-                <circle cx="418" cy="124.8" r="4.5" fill="#f9f8f5" stroke="#b93822" stroke-width="2" />
-
-                <!-- Labels on Severe Curve -->
-                <text x="76" y="48" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#b93822">1.89°</text>
-                <text x="144" y="99" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#b93822">1.33°</text>
-                <text x="348" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#b93822">1.11° Stop</text>
-                <text x="418" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#b93822" opacity="0.85">1.12° ✕</text>
-
-                <!-- Active Highlight Ring controlled by JS -->
-                <circle id="adapt-svg-focus" cx="348" cy="126.1" r="10" fill="rgba(185,56,34,0.16)" stroke="#b93822" stroke-width="2" />
-              </svg>
             </div>
 
-            <div class="adapt-rule-box">
-              <strong>Criterion Rule:</strong> Extract horizontal &amp; vertical LSD segments from foreground C-Net grid and propagate via RBF interpolation. Accept step <em>m</em> iff <code>H<sub>align</sub>(m) &lt; τ · H<sub>align</sub>(m−1)</code> with <code>τ = 0.99</code>.<br />
-              <strong>Ablation Impact (Table IV):</strong> Cuts fixed-iteration over-warping from <code>11.071</code> → <code>9.528</code> LD while achieving best <code>AD (0.201)</code>, <code>AAD (0.062)</code>, and <code>ACER (0.031)</code>.
+            <div>
+              <div class="adapt-chart-card">
+                <div class="adapt-chart-header">Per-Image <em>H</em><sub>align</sub> Convergence (Lower Indicates Straighter Lines)</div>
+                <div class="adapt-chart-legend">
+                  <span><i class="dot-swatch" style="background:#1d4ed8;"></i> Crumpled Charts (3 Iters)</span>
+                  <span><i class="dot-swatch" style="background:#0f766e;"></i> Incomplete Reboot (2 Iters)</span>
+                  <span><i class="dot-swatch" style="background:#6b7280;"></i> Tilted Sheet (0 Iters)</span>
+                </div>
+                <svg id="adapt-chart-svg" viewBox="0 0 460 220" width="100%" role="img" aria-label="Adaptive Line Entropy trajectories">
+                  <line x1="48" y1="38" x2="430" y2="38" stroke="#e5e7eb" stroke-dasharray="3 3" />
+                  <line x1="48" y1="74" x2="430" y2="74" stroke="#e5e7eb" stroke-dasharray="3 3" />
+                  <line x1="48" y1="110" x2="430" y2="110" stroke="#e5e7eb" stroke-dasharray="3 3" />
+                  <line x1="48" y1="146" x2="430" y2="146" stroke="#e5e7eb" stroke-dasharray="3 3" />
+                  <line x1="48" y1="182" x2="430" y2="182" stroke="#9ca3af" />
+                  <line x1="48" y1="26" x2="48" y2="182" stroke="#9ca3af" />
+
+                  <text x="42" y="42" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280">1.6</text>
+                  <text x="42" y="78" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280">1.3</text>
+                  <text x="42" y="114" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280">1.0</text>
+                  <text x="42" y="150" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280">0.7</text>
+                  <text x="42" y="186" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280">0.4</text>
+
+                  <text x="64" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#374151">C-Net</text>
+                  <text x="152" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#374151">Iter 1</text>
+                  <text x="240" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#374151">Iter 2</text>
+                  <text x="328" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#374151">Iter 3</text>
+                  <text x="416" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280">Iter 4</text>
+
+                  <!-- Curve 1: comp_charts [1.4831, 1.2573, 1.1408, 1.1223, (1.1370 stop)] -->
+                  <polyline points="64,52.0 152,79.1 240,93.1 328,95.3" fill="none" stroke="#1d4ed8" stroke-width="2.4" />
+                  <line x1="328" y1="95.3" x2="416" y2="93.6" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6" />
+                  <circle cx="64" cy="52.0" r="4" fill="#1d4ed8" />
+                  <circle cx="152" cy="79.1" r="4" fill="#1d4ed8" />
+                  <circle cx="240" cy="93.1" r="4" fill="#1d4ed8" />
+                  <circle cx="328" cy="95.3" r="4.5" fill="#1d4ed8" />
+                  <circle cx="416" cy="93.6" r="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" />
+                  <text x="72" y="47" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d4ed8">1.48</text>
+                  <text x="328" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#1d4ed8">1.12 (Stop)</text>
+
+                  <!-- Curve 2: inc_reboot [1.2268, 1.0731, 1.0436, (1.0553 stop)] -->
+                  <polyline points="64,82.8 152,101.2 240,104.8" fill="none" stroke="#0f766e" stroke-width="2.2" />
+                  <line x1="240" y1="104.8" x2="328" y2="103.4" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6" />
+                  <circle cx="64" cy="82.8" r="4" fill="#0f766e" />
+                  <circle cx="152" cy="101.2" r="4" fill="#0f766e" />
+                  <circle cx="240" cy="104.8" r="4.5" fill="#0f766e" />
+                  <circle cx="328" cy="103.4" r="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
+                  <text x="240" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0f766e">1.04 (Stop)</text>
+
+                  <!-- Curve 3: bg_chronicle [0.5796, (0.5811 stop)] -->
+                  <line x1="64" y1="160.4" x2="152" y2="160.3" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3" />
+                  <circle cx="64" cy="160.4" r="4.5" fill="#4b5563" />
+                  <circle cx="152" cy="160.3" r="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.8" />
+                  <text x="64" y="150" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4b5563">0.58 (0-Iter Stop)</text>
+
+                  <circle id="adapt-svg-focus" cx="328" cy="95.3" r="9" fill="rgba(29,78,216,0.14)" stroke="#1d4ed8" stroke-width="1.8" />
+                </svg>
+              </div>
+              <p class="adapt-note">
+                <strong>Stopping Rule (Alg. 1):</strong> Near-axis LSD lines detected on C-Net output O<sub>1</sub> are propagated across each F-Net update via RBF interpolation. Iteration <em>m</em> is accepted only when <code>H_align(m) &lt; 0.99 &times; H_align(m&minus;1)</code>. As reported in Table II(b), adaptive stopping prevents fixed-step over-warping on WarpDoc (<code>LD: 9.528</code> vs. <code>11.071</code> at fixed 5 steps) while refining hard cases up to convergence.
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="insight-pair">
-        <figure class="paper-figure" style="margin:0;">
-          <img src="static/figures/fig1_taxonomy.png" alt="Figure 1: Taxonomy of arbitrary document distortions" />
-          <figcaption class="fig-cap">
-            <strong>Fig. 1 — Distortion Taxonomy.</strong> Arbitrary captures span complete vs. incomplete boundaries under perspective, coarse physical shape, large cluttered backgrounds, and local content warps.
-          </figcaption>
-        </figure>
+      <!-- Supporting Method Figures -->
+      <div class="subsection">
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" type="button" data-proto-tab="proto-fig1">Distortion Taxonomy (Fig. 1)</button>
+          <button class="tab-btn" type="button" data-proto-tab="proto-fig3">Stopping Criterion (Fig. 3)</button>
+          <button class="tab-btn" type="button" data-proto-tab="proto-supp1">Training Data Synthesis (Supp. Fig. 1)</button>
+          <button class="tab-btn" type="button" data-proto-tab="proto-fig4">Layout-Aligned OCR (Fig. 4)</button>
+          <button class="tab-btn" type="button" data-proto-tab="proto-fig5">Masked Metrics (Fig. 5)</button>
+        </div>
 
-        <div>
-          <div class="hairline-tabs" role="tablist">
-            <button class="hairline-tab active" type="button" data-proto-tab="proto-stop">Stopping Criterion (Fig. 3)</button>
-            <button class="hairline-tab" type="button" data-proto-tab="proto-crop">Incomplete Synthesis (Supp. Fig. 1)</button>
-            <button class="hairline-tab" type="button" data-proto-tab="proto-acer">Layout-Aligned ACER (Fig. 4)</button>
-            <button class="hairline-tab" type="button" data-proto-tab="proto-aadm">Masked AAD-M (Fig. 5)</button>
-          </div>
-
-          <div id="proto-stop" class="tab-panel active">
-            <figure class="paper-figure" style="margin:0;">
-              <img src="static/figures/fig3_stopping.png" alt="Figure 3: Unsupervised stopping criterion via line entropy" />
-              <figcaption class="fig-cap">
-                <strong>Fig. 3 — Axis-Aligned Line Entropy.</strong> Foreground LSD segments are tracked via RBF interpolation so F-Net halts automatically without ground-truth supervision.
-              </figcaption>
-            </figure>
-          </div>
-
-          <div id="proto-crop" class="tab-panel">
-            <figure class="paper-figure" style="margin:0;">
-              <img src="static/figures/supp_cropdata.png" alt="Supplementary Figure 1: Synthetic incomplete-boundary training data pipeline" />
-              <figcaption class="fig-cap">
-                <strong>Supp. Fig. 1 — Boundary-Agnostic Training Data.</strong> Synthesizes paired incomplete-boundary and heavy-background warps with consistent forward/backward flow labels for L-Net, C-Net, and F-Net.
-              </figcaption>
-            </figure>
-          </div>
-
-          <div id="proto-acer" class="tab-panel">
-            <figure class="paper-figure" style="margin:0;">
-              <img src="static/figures/fig4_layoutocr.png" alt="Figure 4: Layout-aligned OCR evaluation pipeline" />
-              <figcaption class="fig-cap">
-                <strong>Fig. 4 — Layout-Aligned OCR (ACER / AED).</strong> Warps ground-truth reading blocks via RAFT optical flow to isolate geometric accuracy from OCR reading-order errors.
-              </figcaption>
-            </figure>
-          </div>
-
-          <div id="proto-aadm" class="tab-panel">
-            <figure class="paper-figure" style="margin:0;">
-              <img src="static/figures/fig5_masked_metrics.png" alt="Figure 5: Masked geometric evaluation AD-M and AAD-M" />
-              <figcaption class="fig-cap">
-                <strong>Fig. 5 — Masked Geometric Metrics (AD-M / AAD-M).</strong> Evaluates displacement and angle gradients strictly within valid foreground masks on incomplete pages.
-              </figcaption>
-            </figure>
-          </div>
+        <div id="proto-fig1" class="tab-panel active">
+          <figure class="paper-figure">
+            <img src="static/figures/fig1_taxonomy.png" alt="Figure 1: Distortion taxonomy" />
+            <figcaption class="fig-cap"><strong>Fig. 1. Distortion taxonomy.</strong> Document images combine perspective/scale framing, coarse physical curls/folds, and local content distortions across complete and incomplete boundaries.</figcaption>
+          </figure>
+        </div>
+        <div id="proto-fig3" class="tab-panel">
+          <figure class="paper-figure">
+            <img src="static/figures/fig3_stopping.png" alt="Figure 3: Stopping criterion visualization" />
+            <figcaption class="fig-cap"><strong>Fig. 3. Line-entropy stopping process.</strong> Green/red line segments track foreground LSD structure alignment from O<sub>1</sub> through convergence without ground-truth supervision.</figcaption>
+          </figure>
+        </div>
+        <div id="proto-supp1" class="tab-panel">
+          <figure class="paper-figure">
+            <img src="static/figures/supp_cropdata.png" alt="Supplementary Figure 1: Synthetic crop and background pipeline" />
+            <figcaption class="fig-cap"><strong>Supp. Fig. 1. Synthetic incomplete-boundary and background augmentation.</strong> Generates paired geometric labels across cropped regions and real background scenes for L-Net, C-Net, and F-Net.</figcaption>
+          </figure>
+        </div>
+        <div id="proto-fig4" class="tab-panel">
+          <figure class="paper-figure">
+            <img src="static/figures/fig4_layoutocr.png" alt="Figure 4: Layout-aligned OCR evaluation pipeline" />
+            <figcaption class="fig-cap"><strong>Fig. 4. Layout-Aligned OCR (ACER / AED).</strong> Uses RAFT optical flow to correspond detected text blocks between scan GT and rectified output, isolating geometric alignment from reading-order permutation errors.</figcaption>
+          </figure>
+        </div>
+        <div id="proto-fig5" class="tab-panel">
+          <figure class="paper-figure">
+            <img src="static/figures/fig5_masked_metrics.png" alt="Figure 5: Masked geometric evaluation AD-M and AAD-M" />
+            <figcaption class="fig-cap"><strong>Fig. 5. Masked geometric metrics (AD-M / AAD-M).</strong> Computes flow alignment gradients strictly inside the foreground paper mask on incomplete UDIR images.</figcaption>
+          </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Interactive 8-Case Real-World Gallery -->
+  <!-- Visual Results Gallery (9 Cases) -->
   <section id="cases" class="section">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Multi-Regime Case Gallery</div>
-          <h2 class="section-title">Eight Real-World Cases Across All Capture Regimes</h2>
-          <p class="section-desc">
-            Inspect side-by-side ONNX CPU rectifications spanning <strong>large cluttered backgrounds</strong> (up to 65% non-document area), <strong>incomplete cropped boundaries</strong>, and <strong>severe physical warps</strong>. Click any image to zoom or send straight to the Live Studio.
-          </p>
-        </div>
-
-        <div class="hairline-tabs" style="margin-bottom:0;border-bottom:none;" role="tablist" aria-label="Filter showcase cases">
-          <button class="hairline-tab active" type="button" data-case-filter="all">All (8)</button>
-          <button class="hairline-tab" type="button" data-case-filter="large_bg">Large Background (3)</button>
-          <button class="hairline-tab" type="button" data-case-filter="incomplete">Incomplete Boundary (2)</button>
-          <button class="hairline-tab" type="button" data-case-filter="complete">Complete Severe Warp (3)</button>
+      <div class="subsection-head" style="margin-bottom:8px;">
+        <h2 class="section-heading" style="margin:0;">Visual Results Gallery</h2>
+        <div class="tabs-bar" style="margin:0;border-bottom:none;" role="tablist" aria-label="Filter visual cases">
+          <button class="tab-btn active" type="button" data-case-filter="all">All (9)</button>
+          <button class="tab-btn" type="button" data-case-filter="large_bg">Large Background (3)</button>
+          <button class="tab-btn" type="button" data-case-filter="incomplete">Incomplete Boundary (3)</button>
+          <button class="tab-btn" type="button" data-case-filter="complete">Complete Boundary (3)</button>
         </div>
       </div>
+      <p class="section-sub">
+        Nine native-proportion ONNX CPU rectifications selected from the benchmarks and paper figures. Click any image to inspect full resolution.
+      </p>
 
       <div id="case-gallery-grid" class="case-grid" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- Section 4: Visual & Quantitative Highlights -->
+  <!-- Paper Comparisons & Quantitative Tables -->
   <section id="results" class="section">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Benchmarks & Visual Proof</div>
-          <h2 class="section-title">State-of-the-Art Accuracy Across Real Captures</h2>
-          <p class="section-desc">
-            Evaluated across six public benchmarks (DocUNet, UDIR, WarpDoc, WarpDoc-Crop, DIR300, DocReal) and leading commercial rectification apps.
-          </p>
-        </div>
+      <h2 class="section-heading">Qualitative Comparisons &amp; Quantitative Evaluation</h2>
 
-        <div class="hairline-tabs" style="margin-bottom:0;border-bottom:none;">
-          <button class="hairline-tab active" type="button" data-gallery-tab="gal-core">Academic SOTA (Fig. 6)</button>
-          <button class="hairline-tab" type="button" data-gallery-tab="gal-product">vs. Commercial Apps (Fig. 7)</button>
-          <button class="hairline-tab" type="button" data-gallery-tab="gal-dir-docreal">DIR300 &amp; DocReal</button>
-          <button class="hairline-tab" type="button" data-gallery-tab="gal-iter">Iterative Steps (Supp. Fig. 2)</button>
-          <button class="hairline-tab" type="button" data-gallery-tab="gal-aocr">Layout-OCR (Fig. 8)</button>
-          <button class="hairline-tab" type="button" data-gallery-tab="gal-limit">Limitations (Fig. 9)</button>
-        </div>
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" type="button" data-gallery-tab="gal-core">Academic Methods (Fig. 6)</button>
+        <button class="tab-btn" type="button" data-gallery-tab="gal-product">Commercial Apps (Fig. 7)</button>
+        <button class="tab-btn" type="button" data-gallery-tab="gal-dir-docreal">DIR300 &amp; DocReal (Supp.)</button>
+        <button class="tab-btn" type="button" data-gallery-tab="gal-iter">Iterative Steps (Supp. Fig. 2)</button>
+        <button class="tab-btn" type="button" data-gallery-tab="gal-aocr">Layout-OCR (Fig. 8)</button>
+        <button class="tab-btn" type="button" data-gallery-tab="gal-limit">Limitations (Fig. 9)</button>
       </div>
 
-      <!-- Focused Visual Gallery -->
       <div id="gal-core" class="tab-panel active">
-        <figure class="paper-figure" style="margin:0;">
-          <img src="static/figures/fig6_qualitative_all.jpg" alt="Figure 6: Qualitative comparisons across DocUNet, UDIR, WarpDoc, and WarpDoc-Crop" />
-          <figcaption class="fig-cap">
-            <strong>Fig. 6 — Qualitative Comparison.</strong> Visual results on DocUNet, UDIR (incomplete boundaries), WarpDoc (cluttered scenes), and WarpDoc-Crop. Click any figure to zoom.
-          </figcaption>
+        <figure class="paper-figure">
+          <img src="static/figures/fig6_qualitative_all.jpg" alt="Figure 6: Qualitative comparison across DocUNet, UDIR, WarpDoc, and WarpDoc-Crop" />
+          <figcaption class="fig-cap"><strong>Fig. 6.</strong> Visual comparisons on (a) DocUNet, (b) UDIR, (c) WarpDoc, and (d) WarpDoc-Crop.</figcaption>
         </figure>
       </div>
       <div id="gal-product" class="tab-panel">
-        <figure class="paper-figure" style="margin:0;">
-          <img src="static/figures/fig7_commercial.jpg" alt="Figure 7: Comparison against Baidu, TextIn, and Youdao" />
-          <figcaption class="fig-cap">
-            <strong>Fig. 7 — Comparison Against Commercial Apps.</strong> Tested under cluttered backgrounds, strong curls, and partial boundaries against Baidu, TextIn, and Youdao.
-          </figcaption>
+        <figure class="paper-figure">
+          <img src="static/figures/fig7_commercial.jpg" alt="Figure 7: Comparison against commercial products" />
+          <figcaption class="fig-cap"><strong>Fig. 7.</strong> Comparison against Baidu, TextIn, and Youdao under cluttered outdoor backgrounds and partial framing.</figcaption>
         </figure>
       </div>
       <div id="gal-dir-docreal" class="tab-panel">
-        <div class="supp-dual-grid">
-          <figure class="paper-figure" style="margin:0;">
-            <img src="static/figures/supp_dir300.jpg" alt="Supplementary Figure: Qualitative comparisons on DIR300 benchmark" />
-            <figcaption class="fig-cap">
-              <strong>DIR300 Qualitative Comparison.</strong> Real outdoor and indoor perspectives with shadows and curved bindings (AAD 0.054 · ACER 0.042).
-            </figcaption>
+        <div class="dual-figure-grid">
+          <figure class="paper-figure">
+            <img src="static/figures/supp_dir300.jpg" alt="DIR300 qualitative comparisons" />
+            <figcaption class="fig-cap"><strong>DIR300 Benchmark.</strong> Qualitative comparisons against prior methods (AAD 0.054, ACER 0.042).</figcaption>
           </figure>
-          <figure class="paper-figure" style="margin:0;">
-            <img src="static/figures/supp_docreal.jpg" alt="Supplementary Figure: Qualitative comparisons on DocReal Chinese benchmark" />
-            <figcaption class="fig-cap">
-              <strong>DocReal (Chinese Documents).</strong> Contracts, receipts, and tables with dense character grids (AAD 0.061 · ACER 0.339).
-            </figcaption>
+          <figure class="paper-figure">
+            <img src="static/figures/supp_docreal.jpg" alt="DocReal qualitative comparisons" />
+            <figcaption class="fig-cap"><strong>DocReal (Chinese Documents).</strong> Tables and contracts captured in real environments (AAD 0.061, ACER 0.339).</figcaption>
           </figure>
         </div>
       </div>
       <div id="gal-iter" class="tab-panel">
-        <figure class="paper-figure" style="margin:0;">
+        <figure class="paper-figure">
           <img src="static/figures/supp_iter_ablation.jpg" alt="Supplementary Figure 2: Iterative refinement steps" />
-          <figcaption class="fig-cap">
-            <strong>Supp. Fig. 2 — Iterative Progression.</strong> Most global curvature resolves after C-Net, while 1–2 F-Net iterations straighten residual wavy text lines cleanly.
-          </figcaption>
+          <figcaption class="fig-cap"><strong>Supp. Fig. 2. Iterative Progression (Iter 0 to Iter 5).</strong> C-Net corrects global curl at Iter 0, while 1–3 F-Net updates refine fine line geometry.</figcaption>
         </figure>
       </div>
       <div id="gal-aocr" class="tab-panel">
-        <figure class="paper-figure" style="margin:0;">
-          <img src="static/figures/fig8_aocr_cases.jpg" alt="Figure 8: Layout-Aligned OCR ACER comparison cases" />
-          <figcaption class="fig-cap">
-            <strong>Fig. 8 — Layout-Aligned OCR (ACER) Qualitative Examples.</strong> Shows why standard OCR CER misfires on multi-column layouts whereas Layout-Aligned ACER isolates true geometric straightness.
-          </figcaption>
+        <figure class="paper-figure">
+          <img src="static/figures/fig8_aocr_cases.jpg" alt="Figure 8: Layout-Aligned OCR comparison" />
+          <figcaption class="fig-cap"><strong>Fig. 8. Layout-Aligned OCR (ACER) Diagnostic Examples.</strong> Illustrates how block-wise flow correspondence avoids multi-column reading-order noise.</figcaption>
         </figure>
       </div>
       <div id="gal-limit" class="tab-panel">
-        <figure class="paper-figure" style="margin:0;">
+        <figure class="paper-figure">
           <img src="static/figures/fig9_limitations.jpg" alt="Figure 9: Failure cases on extreme high-frequency wrinkles" />
-          <figcaption class="fig-cap">
-            <strong>Fig. 9 — Limitations.</strong> Extreme high-frequency paper wrinkles (WarpDoc <code>random</code>) exceed the smoothness prior of the 45 × 31 control grid.
-          </figcaption>
+          <figcaption class="fig-cap"><strong>Fig. 9. Limitations.</strong> Sharp, localized crinkles (e.g., densely crumpled receipts) exceed the smoothness prior of a 45 &times; 31 control grid.</figcaption>
         </figure>
       </div>
 
-      <!-- Metric Glossary + Distilled 4-Benchmark Comparison Bar Grid -->
-      <p class="metric-legend">
-        <strong>Metric Guide:</strong>
-        <strong>AAD / AAD-M ↓</strong> measures local geometric angular alignment error against ground-truth unwarping (masked to foreground pixels on incomplete UDIR pages);
-        <strong>ACER ↓</strong> measures layout-aligned OCR character error rate independent of reading-order failures.
-      </p>
+      <!-- Direct Quantitative Tables -->
+      <div class="subsection">
+        <h3 class="subsection-title" style="margin-bottom:12px;">Quantitative Benchmarks (Paper Tables I–III &amp; Supp. Table I)</h3>
 
-      <div class="bench-grid">
-        <div class="bench-card">
-          <div class="bench-card-head">
-            <div>
-              <div class="bench-name">DocUNet Benchmark</div>
-              <div class="bench-sub">130 complete pages · Lower AAD / ACER is better</div>
-            </div>
-            <span class="bench-badge">-14.1% AAD</span>
-          </div>
-          <div class="bar-list">
-            <div class="bar-row is-ours">
-              <span class="bar-method">ArbDR (Ours)</span>
-              <div class="bar-track"><div class="bar-fill" style="width:68%;"></div></div>
-              <span class="bar-nums">0.085 · ACER .049</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">AADD</span>
-              <div class="bar-track"><div class="bar-fill" style="width:79%;"></div></div>
-              <span class="bar-nums">0.099 · ACER .054</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">PaperEdge</span>
-              <div class="bar-track"><div class="bar-fill" style="width:97%;"></div></div>
-              <span class="bar-nums">0.121 · ACER .057</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">UVDoc</span>
-              <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-              <span class="bar-nums">0.125 · ACER .065</span>
-            </div>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" type="button" data-result-tab="tab-docunet-udir">Table I(a): DocUNet &amp; UDIR</button>
+          <button class="tab-btn" type="button" data-result-tab="tab-warpdoc">Table I(b): WarpDoc &amp; Crop</button>
+          <button class="tab-btn" type="button" data-result-tab="tab-dir300-docreal">Supp. Table I: DIR300 &amp; DocReal</button>
+          <button class="tab-btn" type="button" data-result-tab="tab-ablations">Table II: Ablations (WarpDoc)</button>
+          <button class="tab-btn" type="button" data-result-tab="tab-commercial">Table III: Commercial &amp; CPU ONNX</button>
+        </div>
+
+        <div id="tab-docunet-udir" class="tab-panel active">
+          <div class="table-wrap">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th colspan="6">DocUNet Benchmark (130 images / 50 OCR)</th>
+                  <th colspan="6">UDIR Benchmark (Masked Metrics, 195 images / 70 OCR)</th>
+                </tr>
+                <tr>
+                  <th>MSSIM&uarr;</th><th>LD&darr;</th><th>AD&darr;</th><th>AAD&darr;</th><th>CER (std)&darr;</th><th>ACER (std)&darr;</th>
+                  <th>MSSIM-M&uarr;</th><th>LD-M&darr;</th><th>AD-M&darr;</th><th>AAD-M&darr;</th><th>CER (std)&darr;</th><th>ACER (std)&darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>DewarpNet</td><td>0.474</td><td>8.362</td><td>0.398</td><td>0.164</td><td>0.225 (0.210)</td><td>0.088 (0.096)</td><td>0.361</td><td>18.087</td><td>0.754</td><td>0.333</td><td>0.313 (0.210)</td><td>0.202 (0.154)</td></tr>
+                <tr><td>DDCP*</td><td>0.471</td><td>9.005</td><td>0.428</td><td>0.158</td><td>0.199 (0.195)</td><td>0.068 (0.069)</td><td>0.360</td><td>19.366</td><td>0.650</td><td>0.259</td><td>0.243 (0.204)</td><td>0.137 (0.130)</td></tr>
+                <tr><td>DocTr</td><td>0.509</td><td>7.773</td><td>0.369</td><td>0.151</td><td>0.185 (0.200)</td><td>0.063 (0.061)</td><td>0.381</td><td>18.834</td><td>0.735</td><td>0.310</td><td>0.289 (0.223)</td><td>0.180 (0.144)</td></tr>
+                <tr><td>DocGeoNet</td><td>0.504</td><td>7.717</td><td>0.381</td><td>0.158</td><td>0.187 (0.181)</td><td>0.068 (0.083)</td><td>0.381</td><td>18.730</td><td>0.742</td><td>0.316</td><td>0.287 (0.207)</td><td>0.200 (0.150)</td></tr>
+                <tr><td>PaperEdge</td><td>0.473</td><td>7.967</td><td>0.368</td><td>0.121</td><td>0.183 (0.218)</td><td>0.057 (0.058)</td><td>0.387</td><td>16.792</td><td>0.702</td><td>0.218</td><td>0.227 (0.214)</td><td>0.140 (0.142)</td></tr>
+                <tr><td>FAM</td><td>0.497</td><td>8.416</td><td>0.377</td><td>0.151</td><td>0.176 (0.190)</td><td>0.067 (0.077)</td><td>0.388</td><td>16.415</td><td>0.673</td><td>0.286</td><td>0.244 (0.215)</td><td>0.133 (0.120)</td></tr>
+                <tr><td>DocScanner</td><td>0.517</td><td>7.440</td><td>0.336</td><td>0.122</td><td class="best">0.150 (0.176)</td><td class="second">0.054 (0.056)</td><td>0.388</td><td>18.379</td><td>0.679</td><td>0.269</td><td>0.265 (0.213)</td><td>0.175 (0.141)</td></tr>
+                <tr><td>Layout</td><td>0.525</td><td>6.707</td><td>0.300</td><td>0.122</td><td>0.180 (0.203)</td><td>0.057 (0.057)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td>DocTr++</td><td>0.464</td><td>9.301</td><td>0.371</td><td>0.146</td><td>0.204 (0.209)</td><td>0.061 (0.056)</td><td class="second">0.452</td><td class="second">12.448</td><td class="second">0.529</td><td>0.216</td><td>0.319 (0.306)</td><td class="second">0.115 (0.141)</td></tr>
+                <tr><td>UVDoc</td><td class="best">0.545</td><td>6.827</td><td>0.316</td><td>0.125</td><td>0.193 (0.209)</td><td>0.065 (0.067)</td><td>0.396</td><td>17.260</td><td>0.571</td><td>0.239</td><td class="second">0.210 (0.187)</td><td>0.134 (0.130)</td></tr>
+                <tr><td>DocRes</td><td>0.466</td><td>9.371</td><td>0.472</td><td>0.199</td><td>0.227 (0.207)</td><td>0.085 (0.082)</td><td>0.391</td><td>22.757</td><td>0.914</td><td>0.368</td><td>0.459 (0.312)</td><td>0.367 (0.316)</td></tr>
+                <tr><td>AADD</td><td class="second">0.543</td><td class="second">6.249</td><td class="second">0.278</td><td class="second">0.099</td><td class="best">0.150 (0.166)</td><td class="second">0.054 (0.059)</td><td>0.406</td><td>17.191</td><td>0.593</td><td class="second">0.193</td><td class="best">0.189 (0.189)</td><td class="second">0.115 (0.127)</td></tr>
+                <tr class="row-ours"><td>Ours (ArbDR)</td><td>0.519</td><td class="best">6.198</td><td class="best">0.260</td><td class="best">0.085</td><td class="second">0.166 (0.195)</td><td class="best">0.049 (0.050)</td><td class="best">0.489</td><td class="best">10.345</td><td class="best">0.404</td><td class="best">0.126</td><td>0.286 (0.306)</td><td class="best">0.103 (0.151)</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="bench-card">
-          <div class="bench-card-head">
-            <div>
-              <div class="bench-name">UDIR (Incomplete Boundary)</div>
-              <div class="bench-sub">195 partial pages · Masked AAD-M & ACER↓</div>
-            </div>
-            <span class="bench-badge">-34.7% AAD-M</span>
-          </div>
-          <div class="bar-list">
-            <div class="bar-row is-ours">
-              <span class="bar-method">ArbDR (Ours)</span>
-              <div class="bar-track"><div class="bar-fill" style="width:58%;"></div></div>
-              <span class="bar-nums">0.126 · ACER .103</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">AADD</span>
-              <div class="bar-track"><div class="bar-fill" style="width:89%;"></div></div>
-              <span class="bar-nums">0.193 · ACER .115</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">DocTr++</span>
-              <div class="bar-track"><div class="bar-fill" style="width:99%;"></div></div>
-              <span class="bar-nums">0.216 · ACER .115</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">PaperEdge</span>
-              <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-              <span class="bar-nums">0.218 · ACER .140</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bench-card">
-          <div class="bench-card-head">
-            <div>
-              <div class="bench-name">WarpDoc (Cluttered Scene)</div>
-              <div class="bench-sub">1,020 in-the-wild pages · AAD & ACER↓</div>
-            </div>
-            <span class="bench-badge">-34.7% AAD</span>
-          </div>
-          <div class="bar-list">
-            <div class="bar-row is-ours">
-              <span class="bar-method">ArbDR (Ours)</span>
-              <div class="bar-track"><div class="bar-fill" style="width:31%;"></div></div>
-              <span class="bar-nums">0.062 · ACER .031</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">AADD</span>
-              <div class="bar-track"><div class="bar-fill" style="width:48%;"></div></div>
-              <span class="bar-nums">0.095 · ACER .054</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">PaperEdge</span>
-              <div class="bar-track"><div class="bar-fill" style="width:99%;"></div></div>
-              <span class="bar-nums">0.195 · ACER .141</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">DocRes</span>
-              <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-              <span class="bar-nums">0.197 · ACER .157</span>
-            </div>
+        <div id="tab-warpdoc" class="tab-panel">
+          <div class="table-wrap">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th rowspan="2">Total FPS&uarr;</th>
+                  <th rowspan="2">Model FPS&uarr;</th>
+                  <th colspan="6">WarpDoc Benchmark (1,020 images / 120 OCR)</th>
+                  <th colspan="6">WarpDoc-Crop Benchmark (1,020 images / 120 OCR)</th>
+                </tr>
+                <tr>
+                  <th>MSSIM&uarr;</th><th>LD&darr;</th><th>AD&darr;</th><th>AAD&darr;</th><th>CER (std)&darr;</th><th>ACER (std)&darr;</th>
+                  <th>MSSIM&uarr;</th><th>LD&darr;</th><th>AD&darr;</th><th>AAD&darr;</th><th>CER (std)&darr;</th><th>ACER (std)&darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>DewarpNet</td><td>0.49</td><td>56.4</td><td>0.327</td><td>31.075</td><td>0.892</td><td>0.364</td><td>0.540 (0.216)</td><td>0.335 (0.182)</td><td>0.465</td><td>13.303</td><td>0.453</td><td>0.206</td><td>0.258 (0.235)</td><td>0.138 (0.136)</td></tr>
+                <tr><td>DDCP*</td><td>0.47</td><td class="best">118.1</td><td>0.357</td><td>23.387</td><td>0.718</td><td>0.279</td><td>0.386 (0.249)</td><td>0.201 (0.171)</td><td>0.475</td><td>14.016</td><td>0.470</td><td>0.195</td><td>0.230 (0.238)</td><td>0.116 (0.133)</td></tr>
+                <tr><td>DocTr</td><td>0.52</td><td>23.1</td><td>0.394</td><td>27.003</td><td>0.776</td><td>0.298</td><td>0.380 (0.250)</td><td>0.214 (0.172)</td><td>0.521</td><td>11.703</td><td>0.347</td><td>0.146</td><td>0.145 (0.200)</td><td>0.075 (0.113)</td></tr>
+                <tr><td>DocGeoNet</td><td>0.56</td><td>22.1</td><td>0.402</td><td>24.700</td><td>0.756</td><td>0.307</td><td>0.396 (0.255)</td><td>0.246 (0.183)</td><td>0.523</td><td>11.602</td><td>0.364</td><td>0.157</td><td>0.165 (0.213)</td><td>0.082 (0.109)</td></tr>
+                <tr><td>PaperEdge</td><td>0.46</td><td class="second">77.0</td><td>0.397</td><td>20.333</td><td>0.589</td><td>0.195</td><td>0.219 (0.230)</td><td>0.141 (0.150)</td><td>0.507</td><td>11.271</td><td>0.325</td><td>0.110</td><td>0.110 (0.172)</td><td>0.067 (0.110)</td></tr>
+                <tr><td>FAM</td><td>0.51</td><td>7.3</td><td>0.368</td><td>26.781</td><td>0.755</td><td>0.296</td><td>0.438 (0.250)</td><td>0.292 (0.212)</td><td>0.519</td><td>11.964</td><td>0.367</td><td>0.154</td><td>0.173 (0.220)</td><td>0.091 (0.124)</td></tr>
+                <tr><td>DocScanner</td><td class="second">0.59</td><td>21.8</td><td>0.392</td><td>27.499</td><td>0.637</td><td>0.226</td><td>0.267 (0.271)</td><td>0.153 (0.163)</td><td>0.527</td><td>11.753</td><td>0.316</td><td>0.116</td><td>0.123 (0.193)</td><td>0.058 (0.100)</td></tr>
+                <tr><td>DocTr++</td><td>—</td><td>—</td><td>0.245</td><td>43.126</td><td>1.077</td><td>0.338</td><td>0.519 (0.283)</td><td>0.360 (0.248)</td><td>0.509</td><td>12.292</td><td>0.363</td><td>0.155</td><td>0.173 (0.213)</td><td>0.097 (0.140)</td></tr>
+                <tr><td>UVDoc</td><td class="best">0.69</td><td>67.6</td><td>0.358</td><td>26.277</td><td>0.632</td><td>0.256</td><td>0.379 (0.249)</td><td>0.199 (0.162)</td><td class="second">0.551</td><td>10.104</td><td>0.278</td><td>0.120</td><td>0.129 (0.192)</td><td>0.066 (0.099)</td></tr>
+                <tr><td>DocRes</td><td>0.41</td><td>27.2</td><td>0.501</td><td class="second">12.856</td><td>0.455</td><td>0.197</td><td>0.272 (0.227)</td><td>0.157 (0.149)</td><td>0.503</td><td>13.065</td><td>0.424</td><td>0.185</td><td>0.218 (0.214)</td><td>0.119 (0.129)</td></tr>
+                <tr><td>AADD</td><td>0.56</td><td>67.0</td><td class="second">0.514</td><td>15.642</td><td class="second">0.276</td><td class="second">0.095</td><td class="second">0.128 (0.206)</td><td class="second">0.054 (0.090)</td><td class="best">0.566</td><td class="second">9.610</td><td class="second">0.218</td><td class="second">0.081</td><td class="second">0.098 (0.166)</td><td class="second">0.041 (0.051)</td></tr>
+                <tr class="row-ours"><td>Ours (ArbDR)</td><td>0.51</td><td>48.9</td><td class="best">0.534</td><td class="best">9.528</td><td class="best">0.201</td><td class="best">0.062</td><td class="best">0.079 (0.157)</td><td class="best">0.031 (0.038)</td><td>0.544</td><td class="best">8.900</td><td class="best">0.198</td><td class="best">0.059</td><td class="best">0.073 (0.137)</td><td class="best">0.034 (0.044)</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="bench-card">
-          <div class="bench-card-head">
-            <div>
-              <div class="bench-name">WarpDoc-Crop</div>
-              <div class="bench-sub">1,020 tight-cropped pages · AAD & ACER↓</div>
-            </div>
-            <span class="bench-badge">-27.2% AAD</span>
+        <div id="tab-dir300-docreal" class="tab-panel">
+          <div class="table-wrap">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th colspan="6">DIR300 Benchmark (300 images)</th>
+                  <th colspan="6">DocReal Benchmark (200 images, Chinese OCR)</th>
+                </tr>
+                <tr>
+                  <th>MSSIM&uarr;</th><th>LD&darr;</th><th>AD&darr;</th><th>AAD&darr;</th><th>CER (std)&darr;</th><th>ACER (std)&darr;</th>
+                  <th>MSSIM&uarr;</th><th>LD&darr;</th><th>AD&darr;</th><th>AAD&darr;</th><th>CER (std)&darr;</th><th>ACER (std)&darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>DewarpNet</td><td>0.492</td><td>13.944</td><td>0.332</td><td>0.147</td><td>0.336 (0.692)</td><td>0.146 (0.136)</td><td>0.481</td><td>13.396</td><td>0.348</td><td>0.146</td><td>0.510 (0.485)</td><td>0.423 (0.335)</td></tr>
+                <tr><td>DDCP*</td><td>0.552</td><td>11.025</td><td>0.357</td><td>0.133</td><td>0.257 (0.635)</td><td>0.093 (0.107)</td><td>0.463</td><td>16.015</td><td>0.458</td><td>0.138</td><td>0.490 (0.424)</td><td>0.404 (0.342)</td></tr>
+                <tr><td>DocTr</td><td>0.616</td><td>7.189</td><td>0.255</td><td>0.107</td><td>0.211 (0.364)</td><td>0.085 (0.093)</td><td>0.551</td><td>12.666</td><td>0.329</td><td>0.129</td><td>0.503 (0.431)</td><td>0.389 (0.306)</td></tr>
+                <tr><td>DocGeoNet</td><td>0.638</td><td>6.403</td><td>0.241</td><td>0.106</td><td>0.206 (0.356)</td><td>0.091 (0.091)</td><td>0.553</td><td>12.079</td><td>0.323</td><td>0.130</td><td>0.518 (0.575)</td><td>0.398 (0.412)</td></tr>
+                <tr><td>PaperEdge</td><td>0.584</td><td>7.968</td><td>0.255</td><td>0.091</td><td>0.177 (0.614)</td><td>0.063 (0.095)</td><td>0.519</td><td>11.395</td><td>0.305</td><td>0.089</td><td>0.514 (0.544)</td><td>0.358 (0.436)</td></tr>
+                <tr><td>FAM</td><td>0.607</td><td>7.680</td><td>0.243</td><td>0.108</td><td>0.198 (0.369)</td><td>0.090 (0.098)</td><td>0.512</td><td>13.247</td><td>0.354</td><td>0.138</td><td>0.494 (0.393)</td><td>0.422 (0.398)</td></tr>
+                <tr><td>DocScanner</td><td>0.623</td><td>7.021</td><td>0.226</td><td>0.089</td><td>0.168 (0.354)</td><td>0.070 (0.081)</td><td>0.542</td><td>12.346</td><td>0.314</td><td>0.114</td><td>0.514 (0.551)</td><td>0.385 (0.399)</td></tr>
+                <tr><td>DocTr++</td><td>0.484</td><td>19.478</td><td>0.346</td><td>0.144</td><td>0.290 (0.660)</td><td>0.143 (0.157)</td><td>0.444</td><td>19.723</td><td>0.353</td><td>0.128</td><td>0.519 (0.577)</td><td>0.428 (0.403)</td></tr>
+                <tr><td>UVDoc</td><td>0.621</td><td>7.730</td><td>0.219</td><td>0.101</td><td>0.237 (0.754)</td><td>0.089 (0.104)</td><td>0.549</td><td>11.216</td><td>0.270</td><td>0.108</td><td>0.497 (0.510)</td><td>0.392 (0.425)</td></tr>
+                <tr><td>DocRes</td><td>0.627</td><td>6.820</td><td>0.242</td><td>0.105</td><td>0.227 (0.380)</td><td>0.105 (0.117)</td><td>0.551</td><td>11.440</td><td>0.347</td><td>0.142</td><td>0.489 (0.449)</td><td>0.401 (0.344)</td></tr>
+                <tr><td>AADD</td><td class="best">0.702</td><td class="best">4.261</td><td class="best">0.131</td><td class="second">0.057</td><td class="best">0.132 (0.251)</td><td class="second">0.047 (0.067)</td><td class="best">0.615</td><td class="best">8.791</td><td class="second">0.193</td><td class="second">0.075</td><td class="second">0.484 (0.509)</td><td class="second">0.347 (0.356)</td></tr>
+                <tr class="row-ours"><td>Ours (ArbDR)</td><td class="second">0.658</td><td class="second">5.044</td><td class="second">0.143</td><td class="best">0.054</td><td class="second">0.174 (0.638)</td><td class="best">0.042 (0.057)</td><td class="second">0.577</td><td class="second">9.168</td><td class="best">0.190</td><td class="best">0.061</td><td class="best">0.469 (0.476)</td><td class="best">0.339 (0.348)</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="bar-list">
-            <div class="bar-row is-ours">
-              <span class="bar-method">ArbDR (Ours)</span>
-              <div class="bar-track"><div class="bar-fill" style="width:51%;"></div></div>
-              <span class="bar-nums">0.059 · ACER .034</span>
+        </div>
+
+        <div id="tab-ablations" class="tab-panel">
+          <div class="table-wrap">
+            <table class="metrics-table">
+              <thead>
+                <tr><th>Group</th><th>Setting</th><th>MSSIM&uarr;</th><th>LD&darr;</th><th>AD&darr;</th><th>AAD&darr;</th><th>CER (std)&darr;</th><th>ACER (std)&darr;</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="3">Geometric Transform (GT)</td><td>GT: Similarity (S)</td><td>0.530</td><td>9.798</td><td>0.214</td><td>0.062</td><td>0.072 (0.143)</td><td>0.031 (0.038)</td></tr>
+                <tr><td>GT: Perspective (P)</td><td>0.531</td><td>9.839</td><td>0.219</td><td>0.062</td><td>0.083 (0.158)</td><td>0.030 (0.040)</td></tr>
+                <tr class="row-ours"><td>GT: Affine (Ours)</td><td class="best">0.534</td><td class="best">9.528</td><td class="best">0.201</td><td class="best">0.062</td><td>0.079 (0.157)</td><td class="best">0.031 (0.038)</td></tr>
+                <tr><td rowspan="7">Iteration Strategy (IS)</td><td>IS: 0 (C-Net only)</td><td>0.528</td><td class="best">9.135</td><td>0.212</td><td>0.078</td><td>0.088 (0.162)</td><td>0.036 (0.048)</td></tr>
+                <tr><td>IS: 1 (Fixed 1)</td><td class="best">0.536</td><td>9.474</td><td>0.205</td><td>0.062</td><td>0.081 (0.161)</td><td>0.033 (0.041)</td></tr>
+                <tr><td>IS: 2 (Fixed 2)</td><td>0.533</td><td>9.962</td><td>0.215</td><td>0.062</td><td>0.071 (0.135)</td><td>0.034 (0.037)</td></tr>
+                <tr><td>IS: 3 (Fixed 3)</td><td>0.529</td><td>10.404</td><td>0.229</td><td>0.063</td><td>0.068 (0.136)</td><td>0.033 (0.038)</td></tr>
+                <tr><td>IS: 4 (Fixed 4)</td><td>0.526</td><td>10.714</td><td>0.245</td><td>0.063</td><td>0.074 (0.154)</td><td>0.033 (0.040)</td></tr>
+                <tr><td>IS: 5 (Fixed 5)</td><td>0.524</td><td>11.071</td><td>0.259</td><td>0.065</td><td class="best">0.067 (0.131)</td><td>0.035 (0.040)</td></tr>
+                <tr class="row-ours"><td>IS: Adaptive (Ours)</td><td>0.534</td><td>9.528</td><td class="best">0.201</td><td class="best">0.062</td><td>0.079 (0.157)</td><td class="best">0.031 (0.038)</td></tr>
+                <tr><td rowspan="2">Affine Loss (AL)</td><td>AL: w/o L_Affine</td><td>0.536</td><td>10.150</td><td>0.211</td><td>0.064</td><td class="best">0.070 (0.141)</td><td>0.032 (0.040)</td></tr>
+                <tr class="row-ours"><td>AL: with L_Affine (Ours)</td><td>0.534</td><td class="best">9.528</td><td class="best">0.201</td><td class="best">0.062</td><td>0.079 (0.157)</td><td class="best">0.031 (0.038)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-commercial" class="tab-panel">
+          <div class="dual-figure-grid">
+            <div class="table-wrap">
+              <table class="metrics-table">
+                <thead>
+                  <tr><th colspan="7">Commercial Apps on UDIR (Table III)</th></tr>
+                  <tr><th>Method</th><th>MSSIM-M&uarr;</th><th>LD-M&darr;</th><th>AD-M&darr;</th><th>AAD-M&darr;</th><th>CER&darr;</th><th>ACER&darr;</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Youdao</td><td>0.334</td><td>23.931</td><td>0.993</td><td>0.452</td><td>0.307</td><td>0.190</td></tr>
+                  <tr><td>Baidu</td><td>0.378</td><td>17.897</td><td>0.578</td><td>0.201</td><td>0.227</td><td>0.111</td></tr>
+                  <tr><td>TextIn</td><td>0.449</td><td>12.081</td><td class="best">0.375</td><td class="best">0.120</td><td class="best">0.181</td><td class="best">0.087</td></tr>
+                  <tr class="row-ours"><td>Ours (ArbDR)</td><td class="best">0.489</td><td class="best">10.345</td><td>0.404</td><td>0.126</td><td>0.286</td><td>0.103</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="bar-row">
-              <span class="bar-method">AADD</span>
-              <div class="bar-track"><div class="bar-fill" style="width:70%;"></div></div>
-              <span class="bar-nums">0.081 · ACER .041</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">PaperEdge</span>
-              <div class="bar-track"><div class="bar-fill" style="width:95%;"></div></div>
-              <span class="bar-nums">0.110 · ACER .067</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-method">DocScanner</span>
-              <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-              <span class="bar-nums">0.116 · ACER .058</span>
+            <div class="table-wrap">
+              <table class="metrics-table">
+                <thead>
+                  <tr><th colspan="4">CPU ONNX Verification (<code>deploy/benchmark_cpu.py</code>)</th></tr>
+                  <tr><th>Runtime</th><th>Mean Latency&darr;</th><th>Speedup&uarr;</th><th>PSNR Parity</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>PyTorch CPU (Adaptive)</td><td>995.0 ms</td><td>1.00&times;</td><td>Reference</td></tr>
+                  <tr class="row-ours"><td>ONNX CPU (Adaptive)</td><td>1342.4 ms</td><td>0.74&times;</td><td>50.33 dB (DocUNet 44.96 dB*)</td></tr>
+                  <tr class="row-ours"><td>ONNX CPU (Fast 1-Iter)</td><td class="best">691.6 ms</td><td class="best">1.44&times;</td><td>30.59 dB (No PyTorch)</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
+          <p class="table-note">*Measured parity across sampled benchmarks against published reference predictions (<code>0.663/255</code> MAE on DocUNet). Official geometric tables use MATLAB R2024b + SIFTflow.</p>
         </div>
       </div>
-
-      <!-- Expandable Full Paper Tables Drawer -->
-      <details class="tables-drawer">
-        <summary>
-          <span>Full Paper Tables (Six Benchmarks, Ablations, Commercial Apps & CPU ONNX)</span>
-          <span class="drawer-hint">Click to expand full numbers ▾</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="hairline-tabs" style="margin-bottom:16px;">
-            <button class="hairline-tab active" type="button" data-result-tab="tab-docunet-udir">DocUNet & UDIR</button>
-            <button class="hairline-tab" type="button" data-result-tab="tab-warpdoc">WarpDoc & Crop</button>
-            <button class="hairline-tab" type="button" data-result-tab="tab-dir300-docreal">DIR300 & DocReal</button>
-            <button class="hairline-tab" type="button" data-result-tab="tab-ablations">Ablations</button>
-            <button class="hairline-tab" type="button" data-result-tab="tab-commercial">Commercial & CPU ONNX</button>
-          </div>
-
-          <div id="tab-docunet-udir" class="tab-panel active">
-            <div class="table-wrap">
-              <table class="metrics-table">
-                <thead>
-                  <tr>
-                    <th rowspan="2">Method</th>
-                    <th colspan="6">DocUNet Benchmark (130 images / 50 OCR)</th>
-                    <th colspan="6">UDIR Benchmark (Masked Metrics, 195 images / 70 OCR)</th>
-                  </tr>
-                  <tr>
-                    <th>MSSIM↑</th><th>LD↓</th><th>AD↓</th><th>AAD↓</th><th>CER (std)↓</th><th>ACER (std)↓</th>
-                    <th>MSSIM-M↑</th><th>LD-M↓</th><th>AD-M↓</th><th>AAD-M↓</th><th>CER (std)↓</th><th>ACER (std)↓</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>DewarpNet</td><td>0.474</td><td>8.362</td><td>0.398</td><td>0.164</td><td>0.225 (0.210)</td><td>0.088 (0.096)</td><td>0.361</td><td>18.087</td><td>0.754</td><td>0.333</td><td>0.313 (0.210)</td><td>0.202 (0.154)</td></tr>
-                  <tr><td>DDCP*</td><td>0.471</td><td>9.005</td><td>0.428</td><td>0.158</td><td>0.199 (0.195)</td><td>0.068 (0.069)</td><td>0.360</td><td>19.366</td><td>0.650</td><td>0.259</td><td>0.243 (0.204)</td><td>0.137 (0.130)</td></tr>
-                  <tr><td>DocTr</td><td>0.509</td><td>7.773</td><td>0.369</td><td>0.151</td><td>0.185 (0.200)</td><td>0.063 (0.061)</td><td>0.381</td><td>18.834</td><td>0.735</td><td>0.310</td><td>0.289 (0.223)</td><td>0.180 (0.144)</td></tr>
-                  <tr><td>DocGeoNet</td><td>0.504</td><td>7.717</td><td>0.381</td><td>0.158</td><td>0.187 (0.181)</td><td>0.068 (0.083)</td><td>0.381</td><td>18.730</td><td>0.742</td><td>0.316</td><td>0.287 (0.207)</td><td>0.200 (0.150)</td></tr>
-                  <tr><td>PaperEdge</td><td>0.473</td><td>7.967</td><td>0.368</td><td>0.121</td><td>0.183 (0.218)</td><td>0.057 (0.058)</td><td>0.387</td><td>16.792</td><td>0.702</td><td>0.218</td><td>0.227 (0.214)</td><td>0.140 (0.142)</td></tr>
-                  <tr><td>FAM</td><td>0.497</td><td>8.416</td><td>0.377</td><td>0.151</td><td>0.176 (0.190)</td><td>0.067 (0.077)</td><td>0.388</td><td>16.415</td><td>0.673</td><td>0.286</td><td>0.244 (0.215)</td><td>0.133 (0.120)</td></tr>
-                  <tr><td>DocScanner</td><td>0.517</td><td>7.440</td><td>0.336</td><td>0.122</td><td class="best">0.150 (0.176)</td><td class="second">0.054 (0.056)</td><td>0.388</td><td>18.379</td><td>0.679</td><td>0.269</td><td>0.265 (0.213)</td><td>0.175 (0.141)</td></tr>
-                  <tr><td>Layout</td><td>0.525</td><td>6.707</td><td>0.300</td><td>0.122</td><td>0.180 (0.203)</td><td>0.057 (0.057)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-                  <tr><td>DocTr++</td><td>0.464</td><td>9.301</td><td>0.371</td><td>0.146</td><td>0.204 (0.209)</td><td>0.061 (0.056)</td><td class="second">0.452</td><td class="second">12.448</td><td class="second">0.529</td><td>0.216</td><td>0.319 (0.306)</td><td class="second">0.115 (0.141)</td></tr>
-                  <tr><td>UVDoc</td><td class="best">0.545</td><td>6.827</td><td>0.316</td><td>0.125</td><td>0.193 (0.209)</td><td>0.065 (0.067)</td><td>0.396</td><td>17.260</td><td>0.571</td><td>0.239</td><td class="second">0.210 (0.187)</td><td>0.134 (0.130)</td></tr>
-                  <tr><td>DocRes</td><td>0.466</td><td>9.371</td><td>0.472</td><td>0.199</td><td>0.227 (0.207)</td><td>0.085 (0.082)</td><td>0.391</td><td>22.757</td><td>0.914</td><td>0.368</td><td>0.459 (0.312)</td><td>0.367 (0.316)</td></tr>
-                  <tr><td>AADD</td><td class="second">0.543</td><td class="second">6.249</td><td class="second">0.278</td><td class="second">0.099</td><td class="best">0.150 (0.166)</td><td class="second">0.054 (0.059)</td><td>0.406</td><td>17.191</td><td>0.593</td><td class="second">0.193</td><td class="best">0.189 (0.189)</td><td class="second">0.115 (0.127)</td></tr>
-                  <tr class="row-ours"><td>Ours (ArbDR)</td><td>0.519</td><td class="best">6.198</td><td class="best">0.260</td><td class="best">0.085</td><td class="second">0.166 (0.195)</td><td class="best">0.049 (0.050)</td><td class="best">0.489</td><td class="best">10.345</td><td class="best">0.404</td><td class="best">0.126</td><td>0.286 (0.306)</td><td class="best">0.103 (0.151)</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="tab-warpdoc" class="tab-panel">
-            <div class="table-wrap">
-              <table class="metrics-table">
-                <thead>
-                  <tr>
-                    <th rowspan="2">Method</th>
-                    <th rowspan="2">Total FPS↑</th>
-                    <th rowspan="2">Model FPS↑</th>
-                    <th colspan="6">WarpDoc Benchmark (1,020 images / 120 OCR)</th>
-                    <th colspan="6">WarpDoc-Crop Benchmark (1,020 images / 120 OCR)</th>
-                  </tr>
-                  <tr>
-                    <th>MSSIM↑</th><th>LD↓</th><th>AD↓</th><th>AAD↓</th><th>CER (std)↓</th><th>ACER (std)↓</th>
-                    <th>MSSIM↑</th><th>LD↓</th><th>AD↓</th><th>AAD↓</th><th>CER (std)↓</th><th>ACER (std)↓</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>DewarpNet</td><td>0.49</td><td>56.4</td><td>0.327</td><td>31.075</td><td>0.892</td><td>0.364</td><td>0.540 (0.216)</td><td>0.335 (0.182)</td><td>0.465</td><td>13.303</td><td>0.453</td><td>0.206</td><td>0.258 (0.235)</td><td>0.138 (0.136)</td></tr>
-                  <tr><td>DDCP*</td><td>0.47</td><td class="best">118.1</td><td>0.357</td><td>23.387</td><td>0.718</td><td>0.279</td><td>0.386 (0.249)</td><td>0.201 (0.171)</td><td>0.475</td><td>14.016</td><td>0.470</td><td>0.195</td><td>0.230 (0.238)</td><td>0.116 (0.133)</td></tr>
-                  <tr><td>DocTr</td><td>0.52</td><td>23.1</td><td>0.394</td><td>27.003</td><td>0.776</td><td>0.298</td><td>0.380 (0.250)</td><td>0.214 (0.172)</td><td>0.521</td><td>11.703</td><td>0.347</td><td>0.146</td><td>0.145 (0.200)</td><td>0.075 (0.113)</td></tr>
-                  <tr><td>DocGeoNet</td><td>0.56</td><td>22.1</td><td>0.402</td><td>24.700</td><td>0.756</td><td>0.307</td><td>0.396 (0.255)</td><td>0.246 (0.183)</td><td>0.523</td><td>11.602</td><td>0.364</td><td>0.157</td><td>0.165 (0.213)</td><td>0.082 (0.109)</td></tr>
-                  <tr><td>PaperEdge</td><td>0.46</td><td class="second">77.0</td><td>0.397</td><td>20.333</td><td>0.589</td><td>0.195</td><td>0.219 (0.230)</td><td>0.141 (0.150)</td><td>0.507</td><td>11.271</td><td>0.325</td><td>0.110</td><td>0.110 (0.172)</td><td>0.067 (0.110)</td></tr>
-                  <tr><td>FAM</td><td>0.51</td><td>7.3</td><td>0.368</td><td>26.781</td><td>0.755</td><td>0.296</td><td>0.438 (0.250)</td><td>0.292 (0.212)</td><td>0.519</td><td>11.964</td><td>0.367</td><td>0.154</td><td>0.173 (0.220)</td><td>0.091 (0.124)</td></tr>
-                  <tr><td>DocScanner</td><td class="second">0.59</td><td>21.8</td><td>0.392</td><td>27.499</td><td>0.637</td><td>0.226</td><td>0.267 (0.271)</td><td>0.153 (0.163)</td><td>0.527</td><td>11.753</td><td>0.316</td><td>0.116</td><td>0.123 (0.193)</td><td>0.058 (0.100)</td></tr>
-                  <tr><td>DocTr++</td><td>—</td><td>—</td><td>0.245</td><td>43.126</td><td>1.077</td><td>0.338</td><td>0.519 (0.283)</td><td>0.360 (0.248)</td><td>0.509</td><td>12.292</td><td>0.363</td><td>0.155</td><td>0.173 (0.213)</td><td>0.097 (0.140)</td></tr>
-                  <tr><td>UVDoc</td><td class="best">0.69</td><td>67.6</td><td>0.358</td><td>26.277</td><td>0.632</td><td>0.256</td><td>0.379 (0.249)</td><td>0.199 (0.162)</td><td class="second">0.551</td><td>10.104</td><td>0.278</td><td>0.120</td><td>0.129 (0.192)</td><td>0.066 (0.099)</td></tr>
-                  <tr><td>DocRes</td><td>0.41</td><td>27.2</td><td>0.501</td><td class="second">12.856</td><td>0.455</td><td>0.197</td><td>0.272 (0.227)</td><td>0.157 (0.149)</td><td>0.503</td><td>13.065</td><td>0.424</td><td>0.185</td><td>0.218 (0.214)</td><td>0.119 (0.129)</td></tr>
-                  <tr><td>AADD</td><td>0.56</td><td>67.0</td><td class="second">0.514</td><td>15.642</td><td class="second">0.276</td><td class="second">0.095</td><td class="second">0.128 (0.206)</td><td class="second">0.054 (0.090)</td><td class="best">0.566</td><td class="second">9.610</td><td class="second">0.218</td><td class="second">0.081</td><td class="second">0.098 (0.166)</td><td class="second">0.041 (0.051)</td></tr>
-                  <tr class="row-ours"><td>Ours (ArbDR)</td><td>0.51</td><td>48.9</td><td class="best">0.534</td><td class="best">9.528</td><td class="best">0.201</td><td class="best">0.062</td><td class="best">0.079 (0.157)</td><td class="best">0.031 (0.038)</td><td>0.544</td><td class="best">8.900</td><td class="best">0.198</td><td class="best">0.059</td><td class="best">0.073 (0.137)</td><td class="best">0.034 (0.044)</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="tab-dir300-docreal" class="tab-panel">
-            <div class="table-wrap">
-              <table class="metrics-table">
-                <thead>
-                  <tr>
-                    <th rowspan="2">Method</th>
-                    <th colspan="6">DIR300 Benchmark (300 images)</th>
-                    <th colspan="6">DocReal Benchmark (200 images, Chinese OCR)</th>
-                  </tr>
-                  <tr>
-                    <th>MSSIM↑</th><th>LD↓</th><th>AD↓</th><th>AAD↓</th><th>CER (std)↓</th><th>ACER (std)↓</th>
-                    <th>MSSIM↑</th><th>LD↓</th><th>AD↓</th><th>AAD↓</th><th>CER (std)↓</th><th>ACER (std)↓</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>DewarpNet</td><td>0.492</td><td>13.944</td><td>0.332</td><td>0.147</td><td>0.336 (0.692)</td><td>0.146 (0.136)</td><td>0.481</td><td>13.396</td><td>0.348</td><td>0.146</td><td>0.510 (0.485)</td><td>0.423 (0.335)</td></tr>
-                  <tr><td>DDCP*</td><td>0.552</td><td>11.025</td><td>0.357</td><td>0.133</td><td>0.257 (0.635)</td><td>0.093 (0.107)</td><td>0.463</td><td>16.015</td><td>0.458</td><td>0.138</td><td>0.490 (0.424)</td><td>0.404 (0.342)</td></tr>
-                  <tr><td>DocTr</td><td>0.616</td><td>7.189</td><td>0.255</td><td>0.107</td><td>0.211 (0.364)</td><td>0.085 (0.093)</td><td>0.551</td><td>12.666</td><td>0.329</td><td>0.129</td><td>0.503 (0.431)</td><td>0.389 (0.306)</td></tr>
-                  <tr><td>DocGeoNet</td><td>0.638</td><td>6.403</td><td>0.241</td><td>0.106</td><td>0.206 (0.356)</td><td>0.091 (0.091)</td><td>0.553</td><td>12.079</td><td>0.323</td><td>0.130</td><td>0.518 (0.575)</td><td>0.398 (0.412)</td></tr>
-                  <tr><td>PaperEdge</td><td>0.584</td><td>7.968</td><td>0.255</td><td>0.091</td><td>0.177 (0.614)</td><td>0.063 (0.095)</td><td>0.519</td><td>11.395</td><td>0.305</td><td>0.089</td><td>0.514 (0.544)</td><td>0.358 (0.436)</td></tr>
-                  <tr><td>FAM</td><td>0.607</td><td>7.680</td><td>0.243</td><td>0.108</td><td>0.198 (0.369)</td><td>0.090 (0.098)</td><td>0.512</td><td>13.247</td><td>0.354</td><td>0.138</td><td>0.494 (0.393)</td><td>0.422 (0.398)</td></tr>
-                  <tr><td>DocScanner</td><td>0.623</td><td>7.021</td><td>0.226</td><td>0.089</td><td>0.168 (0.354)</td><td>0.070 (0.081)</td><td>0.542</td><td>12.346</td><td>0.314</td><td>0.114</td><td>0.514 (0.551)</td><td>0.385 (0.399)</td></tr>
-                  <tr><td>DocTr++</td><td>0.484</td><td>19.478</td><td>0.346</td><td>0.144</td><td>0.290 (0.660)</td><td>0.143 (0.157)</td><td>0.444</td><td>19.723</td><td>0.353</td><td>0.128</td><td>0.519 (0.577)</td><td>0.428 (0.403)</td></tr>
-                  <tr><td>UVDoc</td><td>0.621</td><td>7.730</td><td>0.219</td><td>0.101</td><td>0.237 (0.754)</td><td>0.089 (0.104)</td><td>0.549</td><td>11.216</td><td>0.270</td><td>0.108</td><td>0.497 (0.510)</td><td>0.392 (0.425)</td></tr>
-                  <tr><td>DocRes</td><td>0.627</td><td>6.820</td><td>0.242</td><td>0.105</td><td>0.227 (0.380)</td><td>0.105 (0.117)</td><td>0.551</td><td>11.440</td><td>0.347</td><td>0.142</td><td>0.489 (0.449)</td><td>0.401 (0.344)</td></tr>
-                  <tr><td>AADD</td><td class="best">0.702</td><td class="best">4.261</td><td class="best">0.131</td><td class="second">0.057</td><td class="best">0.132 (0.251)</td><td class="second">0.047 (0.067)</td><td class="best">0.615</td><td class="best">8.791</td><td class="second">0.193</td><td class="second">0.075</td><td class="second">0.484 (0.509)</td><td class="second">0.347 (0.356)</td></tr>
-                  <tr class="row-ours"><td>Ours (ArbDR)</td><td class="second">0.658</td><td class="second">5.044</td><td class="second">0.143</td><td class="best">0.054</td><td class="second">0.174 (0.638)</td><td class="best">0.042 (0.057)</td><td class="second">0.577</td><td class="second">9.168</td><td class="best">0.190</td><td class="best">0.061</td><td class="best">0.469 (0.476)</td><td class="best">0.339 (0.348)</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="tab-ablations" class="tab-panel">
-            <div class="table-wrap">
-              <table class="metrics-table">
-                <thead>
-                  <tr><th>Group</th><th>Setting</th><th>MSSIM↑</th><th>LD↓</th><th>AD↓</th><th>AAD↓</th><th>CER (std)↓</th><th>ACER (std)↓</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td rowspan="3">Geometric Transform (GT)</td><td>GT: Similarity (S)</td><td>0.530</td><td>9.798</td><td>0.214</td><td>0.062</td><td>0.072 (0.143)</td><td>0.031 (0.038)</td></tr>
-                  <tr><td>GT: Perspective (P)</td><td>0.531</td><td>9.839</td><td>0.219</td><td>0.062</td><td>0.083 (0.158)</td><td>0.030 (0.040)</td></tr>
-                  <tr class="row-ours"><td>GT: Affine (Ours)</td><td class="best">0.534</td><td class="best">9.528</td><td class="best">0.201</td><td class="best">0.062</td><td>0.079 (0.157)</td><td class="best">0.031 (0.038)</td></tr>
-                  <tr><td rowspan="7">Iteration Strategy (IS)</td><td>IS: 0 (C-Net only)</td><td>0.528</td><td class="best">9.135</td><td>0.212</td><td>0.078</td><td>0.088 (0.162)</td><td>0.036 (0.048)</td></tr>
-                  <tr><td>IS: 1 (Fixed 1)</td><td class="best">0.536</td><td>9.474</td><td>0.205</td><td>0.062</td><td>0.081 (0.161)</td><td>0.033 (0.041)</td></tr>
-                  <tr><td>IS: 2 (Fixed 2)</td><td>0.533</td><td>9.962</td><td>0.215</td><td>0.062</td><td>0.071 (0.135)</td><td>0.034 (0.037)</td></tr>
-                  <tr><td>IS: 3 (Fixed 3)</td><td>0.529</td><td>10.404</td><td>0.229</td><td>0.063</td><td>0.068 (0.136)</td><td>0.033 (0.038)</td></tr>
-                  <tr><td>IS: 4 (Fixed 4)</td><td>0.526</td><td>10.714</td><td>0.245</td><td>0.063</td><td>0.074 (0.154)</td><td>0.033 (0.040)</td></tr>
-                  <tr><td>IS: 5 (Fixed 5)</td><td>0.524</td><td>11.071</td><td>0.259</td><td>0.065</td><td class="best">0.067 (0.131)</td><td>0.035 (0.040)</td></tr>
-                  <tr class="row-ours"><td>IS: Adaptive (Ours)</td><td>0.534</td><td>9.528</td><td class="best">0.201</td><td class="best">0.062</td><td>0.079 (0.157)</td><td class="best">0.031 (0.038)</td></tr>
-                  <tr><td rowspan="2">Affine Loss (AL)</td><td>AL: w/o L_Affine</td><td>0.536</td><td>10.150</td><td>0.211</td><td>0.064</td><td class="best">0.070 (0.141)</td><td>0.032 (0.040)</td></tr>
-                  <tr class="row-ours"><td>AL: with L_Affine (Ours)</td><td>0.534</td><td class="best">9.528</td><td class="best">0.201</td><td class="best">0.062</td><td>0.079 (0.157)</td><td class="best">0.031 (0.038)</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="tab-commercial" class="tab-panel">
-            <div class="insight-pair" style="margin-top:0;">
-              <div class="table-wrap">
-                <table class="metrics-table">
-                  <thead>
-                    <tr><th colspan="7">Commercial Apps on UDIR (Table III)</th></tr>
-                    <tr><th>Method</th><th>MSSIM-M↑</th><th>LD-M↓</th><th>AD-M↓</th><th>AAD-M↓</th><th>CER↓</th><th>ACER↓</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Youdao</td><td>0.334</td><td>23.931</td><td>0.993</td><td>0.452</td><td>0.307</td><td>0.190</td></tr>
-                    <tr><td>Baidu</td><td>0.378</td><td>17.897</td><td>0.578</td><td>0.201</td><td>0.227</td><td>0.111</td></tr>
-                    <tr><td>TextIn</td><td>0.449</td><td>12.081</td><td class="best">0.375</td><td class="best">0.120</td><td class="best">0.181</td><td class="best">0.087</td></tr>
-                    <tr class="row-ours"><td>Ours (ArbDR)</td><td class="best">0.489</td><td class="best">10.345</td><td>0.404</td><td>0.126</td><td>0.286</td><td>0.103</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="table-wrap">
-                <table class="metrics-table">
-                  <thead>
-                    <tr><th colspan="4">CPU ONNX Runtime (deploy/benchmark_cpu.py)</th></tr>
-                    <tr><th>Runtime Mode</th><th>Latency↓</th><th>Speedup↑</th><th>PSNR Parity</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>PyTorch CPU (Adaptive)</td><td>995.0 ms</td><td>1.00×</td><td>Reference</td></tr>
-                    <tr class="row-ours"><td>ONNX Runtime CPU (Adaptive)</td><td>1342.4 ms</td><td>0.74×</td><td>50.33 dB (0.295 MAE)</td></tr>
-                    <tr class="row-ours"><td>ONNX Runtime CPU (Fast 1-iter)</td><td class="best">691.6 ms</td><td class="best">1.44×</td><td>30.59 dB (Zero PyTorch)</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </details>
     </div>
   </section>
 
-  <!-- Section 4: Darkroom Live CPU Rectification Studio -->
-  <section id="demo" class="studio-band">
+  <!-- Interactive Online Demo (Cohesive Light Surface) -->
+  <section id="demo" class="section">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Zero-PyTorch Online Engine</div>
-          <h2 class="section-title">Live CPU Rectification Studio</h2>
-          <p class="section-desc">
-            Runs native-resolution ONNX Runtime inference on CPU with analytic grid composition — directly inside your browser via WebAssembly on Hugging Face Spaces / GitHub Pages, or via local Python <code>deploy/web_server.py</code>. Drop any photo onto the canvas or click a sample below.
-          </p>
-        </div>
-      </div>
+      <h2 class="section-heading">Online CPU Inference Demo</h2>
+      <p class="section-sub">
+        Executes native-resolution FP32 ONNX models with analytic grid composition—via local Python (<code>deploy/web_server.py</code>) or directly in your browser using WebAssembly (<code>onnxruntime-web</code>).
+      </p>
 
-      <div class="studio-shell">
-        <!-- Slim Horizontal Top Studio Control Bar -->
-        <div class="studio-toolbar">
-          <div class="studio-group">
+      <div class="demo-shell">
+        <div class="demo-toolbar">
+          <div class="demo-group">
             <div id="backend-status" class="status-pill">
               <span class="status-dot"></span>
               <span id="backend-status-text">Checking CPU backend...</span>
             </div>
-            <button id="demo-dropzone" type="button" class="studio-btn">
-              Upload Photo
-            </button>
+            <button id="demo-dropzone" type="button" class="btn">Upload Image</button>
             <input id="demo-file-input" type="file" accept="image/*" hidden />
           </div>
 
-          <div class="studio-group">
-            <div class="studio-seg" role="group" aria-label="Inference mode">
-              <button type="button" class="active" data-demo-mode="adaptive">Adaptive (H<sub>align</sub>)</button>
-              <button type="button" data-demo-mode="fast">Fast 1-Iter</button>
+          <div class="demo-group">
+            <div class="seg-group" role="group" aria-label="Inference mode">
+              <button type="button" class="seg-btn active" data-demo-mode="adaptive">Adaptive (H<sub>align</sub>)</button>
+              <button type="button" class="seg-btn" data-demo-mode="fast">Fast (1-Iter)</button>
             </div>
-            <div class="studio-seg" role="group" aria-label="View layout">
-              <button type="button" class="active" data-demo-view="split">Split</button>
-              <button type="button" data-demo-view="side">Side-by-Side</button>
+            <div class="seg-group" role="group" aria-label="View mode">
+              <button type="button" class="seg-btn active" data-demo-view="split">Split</button>
+              <button type="button" class="seg-btn" data-demo-view="side">Side-by-Side</button>
             </div>
-            <button id="demo-run-btn" type="button" class="studio-btn primary">Rectify</button>
-            <a id="demo-download-btn" class="studio-btn" download="arbdr_rectified.png" style="display:none;">Download PNG</a>
+            <button id="demo-run-btn" type="button" class="btn btn-blue">Rectify</button>
+            <a id="demo-download-btn" class="btn" download="arbdr_rectified.png" style="display:none;">Download PNG</a>
           </div>
         </div>
 
-        <!-- Categorized 8-Sample Preset Thumbnail Strip -->
-        <div class="studio-presets" id="demo-preset-bar" role="group" aria-label="Eight categorized benchmark samples">
-          <span class="preset-group-label">Presets:</span>
-        </div>
+        <div class="demo-presets" id="demo-preset-bar" role="group" aria-label="Sample presets"></div>
 
-        <!-- Main Darkroom Canvas (Supports Drop Upload; Defaults to adapt_table) -->
-        <div class="studio-canvas" id="demo-stage-drop">
-          <div class="studio-curtain-view" id="demo-curtain-view">
+        <div class="demo-canvas" id="demo-stage-drop">
+          <div class="demo-curtain-view" id="demo-curtain-view">
             <div class="curtain-frame" id="demo-curtain" tabindex="0" aria-label="Interactive rectified result comparison">
-              <img id="demo-before-img" class="curtain-base" src="static/demos/adapt_table_input.jpg" alt="Distorted Document Input" />
+              <img id="demo-before-img" class="curtain-base" src="static/demos/comp_charts_input.jpg" alt="Distorted Document Input" />
               <div class="curtain-after">
-                <img id="demo-after-img" src="static/demos/adapt_table_final.jpg" alt="Rectified Output" />
+                <img id="demo-after-img" src="static/demos/comp_charts_final.jpg" alt="Rectified Output" />
               </div>
               <div class="curtain-divider"></div>
-              <div class="curtain-handle">↔</div>
+              <div class="curtain-handle">&harr;</div>
               <span class="curtain-tag left">Input</span>
-              <span class="curtain-tag right">Rectified</span>
+              <span class="curtain-tag right">ArbDR</span>
             </div>
           </div>
 
-          <div class="studio-side-view" id="demo-side-view">
+          <div class="demo-side-view" id="demo-side-view">
             <div class="side-pane">
               <div class="side-pane-label">Distorted Input</div>
-              <img id="demo-side-before" src="static/demos/adapt_table_input.jpg" alt="Distorted Document Input Side View" />
+              <img id="demo-side-before" src="static/demos/comp_charts_input.jpg" alt="Distorted Input Side View" />
             </div>
             <div class="side-pane">
-              <div class="side-pane-label" style="color:#e4715a;">ArbDR Rectified Output</div>
-              <img id="demo-side-after" src="static/demos/adapt_table_final.jpg" alt="Rectified Output Side View" />
+              <div class="side-pane-label">ArbDR Rectified Output</div>
+              <img id="demo-side-after" src="static/demos/comp_charts_final.jpg" alt="Rectified Output Side View" />
             </div>
           </div>
         </div>
 
-        <!-- Compact Inline Telemetry -->
-        <div class="studio-meta">
+        <div class="demo-meta">
           <div class="tele-inline">
-            <div class="tele-item"><span class="tele-k">Latency:</span> <span class="tele-v" id="tele-total">—</span></div>
-            <div class="tele-item"><span class="tele-k">F-Net:</span> <span class="tele-v" id="tele-iters">—</span></div>
-            <div class="tele-item"><span class="tele-k">L / C / F:</span> <span class="tele-v" id="tele-breakdown">—</span></div>
-            <div class="tele-item"><span class="tele-k">Resolution:</span> <span class="tele-v" id="tele-res">—</span></div>
+            <div><span class="tele-k">Latency: </span><span class="tele-v" id="tele-total">—</span></div>
+            <div><span class="tele-k">F-Net: </span><span class="tele-v" id="tele-iters">—</span></div>
+            <div><span class="tele-k">L / C / F: </span><span class="tele-v" id="tele-breakdown">—</span></div>
+            <div><span class="tele-k">Resolution: </span><span class="tele-v" id="tele-res">—</span></div>
           </div>
-          <span class="studio-msg" id="demo-message">Pick any of the 8 real presets above or drop a custom document photo onto the canvas.</span>
+          <span class="demo-msg" id="demo-message">Select any preset above or drop a document photo onto the canvas.</span>
         </div>
 
-        <!-- Live Adaptive Entropy Trace Strip -->
-        <div class="studio-entropy-strip" id="demo-entropy-strip"></div>
+        <div class="demo-entropy-strip" id="demo-entropy-strip"></div>
 
-        <!-- Stage Toggle + Custom API Endpoint -->
-        <div class="studio-subbar">
-          <label class="dark-check">
+        <div class="demo-subbar">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
             <input id="demo-show-stages" type="checkbox" checked />
-            <span>Show intermediate stages (L-Net → C-Net → F-Net)</span>
+            <span>Show intermediate stages (L-Net &rarr; C-Net &rarr; F-Net)</span>
           </label>
           <details class="api-details">
-            <summary>Custom CPU Backend URL (Hugging Face Space / Local)</summary>
+            <summary>Custom CPU Server Endpoint</summary>
             <div class="api-row">
-              <input id="backend-url-input" type="url" placeholder="https://your-space.hf.space" />
-              <button id="backend-save-btn" type="button" class="studio-btn">Connect</button>
+              <input id="backend-url-input" type="url" placeholder="http://127.0.0.1:7860" />
+              <button id="backend-save-btn" type="button" class="btn" style="padding:4px 10px;font-size:0.76rem;">Connect</button>
             </div>
           </details>
         </div>
 
-        <!-- 4-Stage Filmstrip -->
         <div id="demo-stage-grid" class="stage-filmstrip">
           <div class="film-card">
-            <img id="stage-img-input" src="static/demos/adapt_table_input.jpg" alt="Input I₀" />
-            <span>Input I₀</span>
+            <img id="stage-img-input" src="static/demos/comp_charts_input.jpg" alt="Input I_0" />
+            <span>Input I<sub>0</sub></span>
           </div>
           <div class="film-card">
-            <img id="stage-img-1" src="static/demos/adapt_table_stage1.jpg" alt="Stage 1 L-Net (O₀)" />
-            <span>Stage 1 · L-Net (O₀)</span>
+            <img id="stage-img-1" src="static/demos/comp_charts_stage1.jpg" alt="Stage 1 L-Net (O_0)" />
+            <span>Stage 1: L-Net (O<sub>0</sub>)</span>
           </div>
           <div class="film-card">
-            <img id="stage-img-2" src="static/demos/adapt_table_stage2.jpg" alt="Stage 2 C-Net (O₁)" />
-            <span>Stage 2 · C-Net (O₁)</span>
+            <img id="stage-img-2" src="static/demos/comp_charts_stage2.jpg" alt="Stage 2 C-Net (O_1)" />
+            <span>Stage 2: C-Net (O<sub>1</sub>)</span>
           </div>
           <div class="film-card">
-            <img id="stage-img-final" src="static/demos/adapt_table_final.jpg" alt="Stage 3 F-Net (Final)" />
-            <span>Stage 3 · F-Net (Final)</span>
+            <img id="stage-img-final" src="static/demos/comp_charts_final.jpg" alt="Stage 3 F-Net (Final)" />
+            <span>Stage 3: F-Net (Final)</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 5: Quick Start & Deployment -->
+  <!-- Code & Reproducibility -->
   <section id="usage" class="section">
     <div class="container">
-      <div class="section-head" style="margin-bottom:20px;">
-        <div>
-          <div class="section-kicker">Reproducibility & Deployment</div>
-          <h2 class="section-title">Quick Start & Deployment</h2>
-          <p class="section-desc">
-            Run lightweight CPU inference with zero PyTorch dependencies, reproduce full IEEE TMM paper benchmarks on GPU, or deploy this studio as a self-contained Docker / Hugging Face Space.
-          </p>
-        </div>
+      <h2 class="section-heading">Code, Weights &amp; Reproducibility</h2>
+      <p class="section-sub">
+        All model weights (<code>arbdr.pkl</code>, CPU ONNX models, RAFT ONNX) and benchmark assets are hosted on <a href="https://huggingface.co/Chao-Yun/ArbDR" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Hugging Face Hub</a> with SHA256 verification.
+      </p>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" type="button" data-usage-tab="usage-cpu">CPU ONNX (Zero PyTorch)</button>
+        <button class="tab-btn" type="button" data-usage-tab="usage-gpu">PyTorch GPU &amp; Evaluation</button>
+        <button class="tab-btn" type="button" data-usage-tab="usage-api">Python API &amp; Parity</button>
       </div>
 
-      <div class="hairline-tabs" role="tablist">
-        <button class="hairline-tab active" type="button" data-usage-tab="usage-cpu">CPU ONNX (Zero PyTorch)</button>
-        <button class="hairline-tab" type="button" data-usage-tab="usage-gpu">PyTorch GPU (Paper Eval)</button>
-        <button class="hairline-tab" type="button" data-usage-tab="usage-api">Python API & Docker / HF Space</button>
-      </div>
-
-      <div class="usage-code-box">
-        <button id="copy-usage-btn" class="bibtex-copy" type="button">Copy Commands</button>
+      <div class="code-box">
+        <button id="copy-usage-btn" class="copy-btn" type="button">Copy</button>
 
         <div id="usage-cpu" class="tab-panel active">
-<pre style="margin:0;">git clone https://github.com/chaoyunwang/ArbDR.git && cd ArbDR
+<pre style="margin:0;">git clone https://github.com/chaoyunwang/ArbDR.git &amp;&amp; cd ArbDR
 pip install -r deploy/requirements_cpu_onnx.txt
 python scripts/download_weights.py --onnx
 
-# Batch rectification on CPU (Fast 1-Iter or full Adaptive stopping)
-python deploy/infer_onnx.py --input assets/samples --output outputs/cpu_demo --fast_mode
+# Batch rectification (Adaptive stopping or Fast 1-iter mode)
+python deploy/infer_onnx.py --input assets/samples --output outputs/onnx_demo --benchmark
+python deploy/infer_onnx.py --input assets/samples --output outputs/onnx_fast --fast_mode
 
-# Launch local Project Page + Live CPU Demo at http://127.0.0.1:7860
-python deploy/web_server.py --host 127.0.0.1 --port 7860</pre>
+# Launch local project page + CPU inference server
+python deploy/web_server.py --host 127.0.0.1 --port 7860 --threads 8</pre>
         </div>
 
         <div id="usage-gpu" class="tab-panel">
 <pre style="margin:0;">pip install -r requirements.txt
-python scripts/download_weights.py --all   # arbdr.pkl (91.6 MB) + RAFT ONNX
+python scripts/download_weights.py --all   # arbdr.pkl (91.6 MB) + ONNX + RAFT
 
-# Full 3-stage adaptive rectification (paper default)
-python infer.py --checkpoint checkpoints/arbdr.pkl --input &lt;WARPED_DIR&gt; --output outputs/rectified
+# Paper benchmark inference (use --recursive for WarpDoc / WarpDoc-Crop)
+python infer.py --input /path/to/DocUNet/crop --output outputs/docunet --ckpt checkpoints/arbdr.pkl
 
-# Evaluate geometric (MSSIM, LD, AD, AAD / masked -M) &amp; Layout-Aligned OCR (ACER/AED)
-python eval/evaluate.py --rect_dir outputs/rectified --gt_dir &lt;GT_DIR&gt; --dataset docunet</pre>
+# Evaluation: OCR (CER, ED, ACER, AED), MATLAB R2024b visual metrics, or all
+python eval/evaluate.py --benchmark docunet --gt_dir /path/to/DocUNet/scan --input_dir /path/to/DocUNet/crop --pred_dir outputs/docunet --metrics ocr
+python eval/evaluate.py --benchmark warpdoc --gt_dir /path/to/WarpDoc/digital_margin --input_dir /path/to/WarpDoc/image --pred_dir outputs/warpdoc --metrics all</pre>
         </div>
 
         <div id="usage-api" class="tab-panel">
-<pre style="margin:0;"># Minimal Python inference API (no PyTorch required)
-from deploy.infer_onnx import ArbDROnnxEngine
+<pre style="margin:0;">from deploy.infer_onnx import ArbDROnnxEngine
 import cv2
 
-engine = ArbDROnnxEngine(model_dir="deploy/models", num_threads=4)
-out = engine.rectify(cv2.imread("photo.jpg"), max_iter=5, iter_mode="adaptive")
-cv2.imwrite("rectified.png", out["rectified_bgr"])
-
-# Build a ready-to-push Hugging Face Spaces Docker bundle (CPU Basic Free Tier)
-python deploy/huggingface_space/prepare_space.py --output ../ArbDR-HF-Space</pre>
+engine = ArbDROnnxEngine(model_dir="deploy/models", num_threads=8)
+res = engine.rectify(cv2.imread("assets/samples/warpdoc_bg_ufo.jpg"), max_iter=5, iter_mode="adaptive")
+cv2.imwrite("rectified.png", res["rectified_bgr"])
+print("Adaptive steps:", res["iters_used"], "H_align trace:", res["entropy_trace"])</pre>
         </div>
       </div>
 
-      <div class="usage-cards">
-        <div class="usage-card">
-          <div class="idx">WEIGHTS · 91.6 MB</div>
-          <h4>Pretrained PyTorch Model</h4>
-          <p>Official 24.0M-param checkpoint (<code>arbdr.pkl</code>) via <code>download_weights.py</code> or <a href="https://pan.baidu.com/s/1aI7WpmOU8YjXGtkneknCSw?pwd=mdqd" target="_blank" rel="noopener">Baidu Netdisk (mdqd)</a>.</p>
-        </div>
-        <div class="usage-card">
-          <div class="idx">ONNX CPU · 83.9 MB</div>
-          <h4>Zero-PyTorch Runtime</h4>
-          <p>Three exported FP32 ONNX graphs with analytic NumPy grid composition achieving <strong>50.33 dB PSNR</strong> parity on CPU.</p>
-        </div>
-        <div class="usage-card">
-          <div class="idx">ZERO-COST ONLINE DEMO</div>
-          <h4>HF Spaces & GitHub Pages</h4>
-          <p>Runs live in-browser via ONNX Runtime Web (<a href="https://huggingface.co/spaces/Chao-Yun/ArbDR" target="_blank" rel="noopener">HF Space</a>), plus optional non-root <code>Dockerfile</code> in <code>deploy/huggingface_space/</code>.</p>
-        </div>
-      </div>
+      <p class="table-note">
+        <strong>Verification notes:</strong> Pretrained weights match original published predictions (DIR300 sampled PSNR = 42.65 dB; DocUNet full OCR CER = 0.1668 / ACER = 0.0464 using Tesseract v5.2 vs. v5.4 in Table I; CPU ONNX DocUNet PSNR = 44.96 dB). Tesseract v5.4 (<code>chi_sim</code> for DocReal) and MATLAB R2024b (<code>SIFTflow</code>) are required for exact paper table reproduction.
+      </p>
     </div>
   </section>
 
-  <!-- Section 6: Citation & Footer -->
-  <section id="cite" class="cite-section">
+  <!-- BibTeX -->
+  <section id="cite" class="section" style="border-bottom:none;">
     <div class="container">
-      <div class="section-head" style="margin-bottom:18px;">
-        <div>
-          <div class="section-kicker">Citation</div>
-          <h2 class="section-title">BibTeX</h2>
-        </div>
-      </div>
-
-      <div class="bibtex-box">
-        <button id="copy-bib-btn" class="bibtex-copy" type="button">Copy BibTeX</button>
+      <h2 class="section-heading">BibTeX</h2>
+      <div class="code-box">
+        <button id="copy-bib-btn" class="copy-btn" type="button">Copy</button>
 <pre id="bibtex-code" style="margin:0;">@article{wang2026arbdr,
   title={Cascaded Robust Rectification for Arbitrary Document Images},
   author={Wang, Chaoyun and Huang, Quanxin and Shen, I-Chao and Igarashi, Takeo and Zheng, Nanning and Jiang, Caigui},
@@ -980,7 +754,7 @@ python deploy/huggingface_space/prepare_space.py --output ../ArbDR-HF-Space</pre
   <footer>
     <div class="container">
       <p>Supported by NSFC Grant No. 62495092, Shaanxi Natural Science Basic Research Plan (2025SYS-SYSZD-023), and China Scholarship Council (202406280284).</p>
-      <p>Released under the <strong>Apache-2.0 License</strong> · ArbDR Project Page.</p>
+      <p>Code &amp; project materials released under the <strong>Apache-2.0 License</strong>.</p>
     </div>
   </footer>
 

@@ -67,6 +67,15 @@ def ocr_eval_file(filepath: str, scan_filepath: str, input_filepath: str, lang: 
     return float(cer(gt_text, ocr_text)), float(lv.distance(gt_text, ocr_text))
 
 
+def _imread_color(path: str) -> np.ndarray:
+    img = cv2.imread(path, cv2.IMREAD_COLOR)
+    if img is None and os.path.isfile(path):
+        img = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        raise FileNotFoundError(f"Could not read image '{path}'")
+    return img
+
+
 def ocr_eval_file_aligned(
     filepath: str,
     scan_filepath: str,
@@ -75,9 +84,9 @@ def ocr_eval_file_aligned(
     lang: str = "eng",
 ) -> Tuple[float, float]:
     """Layout-Aligned OCR evaluation (ACER and AED) using RAFT optical flow alignment."""
-    input_img = cv2.imread(input_filepath)
-    our_img = cv2.imread(filepath)
-    scan_img = cv2.imread(scan_filepath)
+    input_img = _imread_color(input_filepath)
+    our_img = _imread_color(filepath)
+    scan_img = _imread_color(scan_filepath)
 
     h, w = input_img.shape[:2]
     target_size = (w, h)

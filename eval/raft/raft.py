@@ -25,13 +25,14 @@ class Raft:
             self._init_ort()
 
     def _init_ort(self) -> None:
+        from pathlib import Path
         import onnxruntime as ort
 
         providers = ["CPUExecutionProvider"]
         avail = ort.get_available_providers()
         if "CUDAExecutionProvider" in avail:
             providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
-        self.ort_session = ort.InferenceSession(self._modelPath, providers=providers)
+        self.ort_session = ort.InferenceSession(Path(self._modelPath).read_bytes(), providers=providers)
         inputs = self.ort_session.get_inputs()
         self.ort_in0 = inputs[0].name
         self.ort_in1 = inputs[1].name
