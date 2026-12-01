@@ -128,7 +128,7 @@ python tests/test_smoke.py
 | `arbdr.pkl` (91.6 MB) | Pretrained 3-stage checkpoint (`24.0M` params) | `checkpoints/arbdr.pkl` | [Hugging Face Hub](https://huggingface.co/Chao-Yun/ArbDR/blob/main/arbdr.pkl) |
 | CPU ONNX Models (90.4 MB) | Standalone `arbdr_{lnet,cnet,fnet}.onnx` FP32 graphs | `deploy/models/` | [Hugging Face Hub (`onnx/`)](https://huggingface.co/Chao-Yun/ArbDR/tree/main/onnx) |
 | `optical_flow_estimation_raft_2023aug.onnx` (61.2 MB) | RAFT optical flow ONNX for `ACER`/`AED` eval | `eval/raft/` | [Hugging Face Hub](https://huggingface.co/Chao-Yun/ArbDR/blob/main/optical_flow_estimation_raft_2023aug.onnx) |
-| `WarpDoc-Crop_images.zip` (909 MB) | Tight-cropped WarpDoc benchmark (1,020 images) | `datasets/WarpDoc_crop/image/` | Uploaded to `Chao-Yun/ArbDR` (`datasets/`) / GitHub Draft Release staging |
+| `WarpDoc-Crop_images.zip` (909 MB) | Tight-cropped WarpDoc benchmark (1,020 images) | `datasets/WarpDoc_crop/image/` | [Hugging Face Hub (`datasets/`)](https://huggingface.co/Chao-Yun/ArbDR/blob/main/datasets/WarpDoc-Crop_images.zip) |
 | Pre-computed Results | Predicted pages across all 6 benchmarks | `outputs/` | [Baidu Cloud (`mdqd`)](https://pan.baidu.com/s/1aI7WpmOU8YjXGtkneknCSw?pwd=mdqd) |
 
 ---
