@@ -41,7 +41,7 @@ import cv2
 from deploy.infer_onnx import ArbDROnnxEngine
 
 engine = ArbDROnnxEngine(model_dir="deploy/models", num_threads=8)
-img_bgr = cv2.imread("assets/samples/docunet_1_1.png")
+img_bgr = cv2.imread("assets/samples/warpdoc_bg_lotto.jpg")
 res = engine.rectify(img_bgr, fast_mode=False)
 cv2.imwrite("rectified.png", res["rectified_bgr"])
 ```

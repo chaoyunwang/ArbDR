@@ -94,6 +94,7 @@ class ArbDROnnxEngine:
         tau: float = 0.99,
         fast_mode: bool = False,
         return_intermediates: bool = False,
+        return_iter_trace: bool = False,
     ) -> Dict[str, object]:
         t0 = time.perf_counter()
         h_orig, w_orig = img_bgr.shape[:2]
@@ -129,6 +130,11 @@ class ArbDROnnxEngine:
         # Stage 3: F-Net refinement
         t_s = time.perf_counter()
         iters_used = 0
+        entropy_trace: List[Dict[str, object]] = []
+        num_lines = 0
+        stop_reason = "fixed"
+        iter_images_bgr: List[np.ndarray] = []
+
         if fast_mode:
             iter_mode = "fixed"
             max_iter = 1
@@ -143,9 +149,16 @@ class ArbDROnnxEngine:
                     angle_tol_deg=theta_thresh,
                     is_rgb=True,
                 )
-                if line_pts.shape[1] > 0:
+                num_lines = int(line_pts.shape[1])
+                if num_lines > 0:
+                    entropy_trace.append({"iter": 0, "entropy": round(float(current_best), 4), "accepted": True})
+                    if return_iter_trace:
+                        iter_images_bgr.append(
+                            _rgb_f32_to_bgr_u8(bilinear_unwarping_cv2(img_rgb_f32, current_points, (w_orig, h_orig)))
+                        )
                     query_pts = np.concatenate([line_pts[0], line_pts[1]], axis=0)
-                    for _ in range(max_iter):
+                    stopped_early = False
+                    for step in range(1, max_iter + 1):
                         unwarped_712 = bilinear_unwarping_cv2(img_rgb_f32, current_points, IMG_SIZE)
                         inp_f = _rgb_f32_to_nchw(unwarped_712, IMG_SIZE)
                         local_bm = _grid_nchw_to_hw2(self.sess_fnet.run(["grid2d"], {"image": inp_f})[0])
@@ -156,9 +169,28 @@ class ArbDROnnxEngine:
                             current_points = compose_grids_np(current_points, local_bm)
                             current_best = updated_entropy
                             iters_used += 1
+                            entropy_trace.append(
+                                {"iter": step, "entropy": round(float(updated_entropy), 4), "accepted": True}
+                            )
+                            if return_iter_trace:
+                                iter_images_bgr.append(
+                                    _rgb_f32_to_bgr_u8(
+                                        bilinear_unwarping_cv2(img_rgb_f32, current_points, (w_orig, h_orig))
+                                    )
+                                )
                         else:
+                            entropy_trace.append(
+                                {"iter": step, "entropy": round(float(updated_entropy), 4), "accepted": False}
+                            )
+                            stop_reason = "converged"
+                            stopped_early = True
                             break
+                    if not stopped_early:
+                        stop_reason = "max_iter"
+                else:
+                    stop_reason = "no_lines"
             elif iter_mode == "fixed":
+                stop_reason = "fast_1iter" if fast_mode else "fixed"
                 for _ in range(max_iter):
                     unwarped_712 = bilinear_unwarping_cv2(img_rgb_f32, current_points, IMG_SIZE)
                     inp_f = _rgb_f32_to_nchw(unwarped_712, IMG_SIZE)
@@ -167,6 +199,8 @@ class ArbDROnnxEngine:
                     iters_used += 1
             else:
                 raise ValueError(f"Unknown iter_mode '{iter_mode}'")
+        else:
+            stop_reason = "zero_iter"
         fnet_ms = (time.perf_counter() - t_s) * 1000.0
 
         # Final single-step high-resolution remap
@@ -180,6 +214,9 @@ class ArbDROnnxEngine:
             "rectified_bgr": rectified_bgr,
             "grid_2d": current_points,
             "iters_used": iters_used,
+            "entropy_trace": entropy_trace,
+            "num_lines": num_lines,
+            "stop_reason": stop_reason,
             "timing_ms": {
                 "lnet_ms": lnet_ms,
                 "cnet_ms": cnet_ms,
@@ -191,6 +228,8 @@ class ArbDROnnxEngine:
         if return_intermediates:
             out["stage1_bgr"] = stage1_bgr
             out["stage2_bgr"] = stage2_bgr
+        if return_iter_trace:
+            out["iter_images_bgr"] = iter_images_bgr
         return out
 
 

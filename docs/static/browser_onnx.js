@@ -590,6 +590,9 @@
       width,
       height,
       iters_used: iters,
+      entropy_trace: [],
+      num_lines: 0,
+      stop_reason: mode === "fast" ? "browser_fast_1iter" : "browser_fixed_2iter",
       timing_ms: {
         lnet_ms: Math.round(lnetMs * 100) / 100,
         cnet_ms: Math.round(cnetMs * 100) / 100,

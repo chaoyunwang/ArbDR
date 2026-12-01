@@ -32,30 +32,31 @@
 <div align="center">
 <table>
   <tr>
-    <th width="33.3%">Cluttered Scene (WarpDoc)</th>
+    <th width="33.3%">Large Cluttered Background (WarpDoc · 65% BG)</th>
     <th width="33.3%">Incomplete Boundary (UDIR)</th>
-    <th width="33.3%">Curved Page (DocUNet)</th>
+    <th width="33.3%">Complete Severe Warp (DocUNet)</th>
   </tr>
   <tr>
     <td align="center">
-      <img src="docs/static/demos/warpdoc_input.jpg" width="47%" alt="WarpDoc input"/>
-      <img src="docs/static/demos/warpdoc_final.jpg" width="47%" alt="WarpDoc rectified"/>
+      <img src="docs/static/demos/bg_lotto_input.jpg" width="47%" alt="WarpDoc large background LOTTO input"/>
+      <img src="docs/static/demos/bg_lotto_final.jpg" width="47%" alt="ArbDR rectified LOTTO output"/>
     </td>
     <td align="center">
-      <img src="docs/static/demos/udir_input.jpg" width="47%" alt="UDIR input"/>
-      <img src="docs/static/demos/udir_final.jpg" width="47%" alt="UDIR rectified"/>
+      <img src="docs/static/demos/inc_amex_input.jpg" width="47%" alt="UDIR incomplete boundary input"/>
+      <img src="docs/static/demos/inc_amex_final.jpg" width="47%" alt="ArbDR rectified UDIR output"/>
     </td>
     <td align="center">
-      <img src="docs/static/demos/docunet_input.jpg" width="47%" alt="DocUNet input"/>
-      <img src="docs/static/demos/docunet_final.jpg" width="47%" alt="DocUNet rectified"/>
+      <img src="docs/static/demos/comp_door_input.jpg" width="47%" alt="DocUNet severe warp input"/>
+      <img src="docs/static/demos/comp_door_final.jpg" width="47%" alt="ArbDR rectified DocUNet output"/>
     </td>
   </tr>
   <tr>
-    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD 0.062)</strong></sub></td>
-    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD-M 0.126)</strong></sub></td>
-    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD 0.085)</strong></sub></td>
+    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD 0.062 · 2 Iters)</strong></sub></td>
+    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD-M 0.126 · 2 Iters)</strong></sub></td>
+    <td align="center"><sub>Input &nbsp;→&nbsp; <strong>ArbDR (AAD 0.085 · 2 Iters)</strong></sub></td>
   </tr>
 </table>
+<sub>Explore <strong>8 multi-regime cases</strong> &amp; the interactive <strong>Adaptive H<sub>align</sub> Convergence Visualizer</strong> on the live <a href="https://chao-yun-arbdr.static.hf.space/">Project Page</a>.</sub>
 </div>
 
 ---

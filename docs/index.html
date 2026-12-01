@@ -18,6 +18,7 @@
       <a href="#top" class="wordmark">ArbDR <span>TMM 2026</span></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#method">Method</a>
+        <a href="#cases">Cases</a>
         <a href="#results">Results</a>
         <a href="#demo" class="nav-cta">Live Demo</a>
         <a href="#usage">Usage</a>
@@ -82,13 +83,13 @@
         </p>
       </div>
 
-      <!-- Optical Hero Teaser (Defaults to Cluttered Outdoor Scene) -->
+      <!-- Optical Hero Teaser (Defaults to Large Cluttered Background: bg_lotto) -->
       <div class="hero-teaser">
         <div class="optical-stage">
           <div class="curtain-frame" id="hero-curtain" tabindex="0" aria-label="Before and after rectification comparison slider">
-            <img id="hero-before-img" class="curtain-base" src="static/demos/warpdoc_input.jpg" alt="Distorted Document Input" />
+            <img id="hero-before-img" class="curtain-base" src="static/demos/bg_lotto_input.jpg" alt="Distorted Document Input" />
             <div class="curtain-after">
-              <img id="hero-after-img" src="static/demos/warpdoc_final.jpg" alt="ArbDR Rectified Output" />
+              <img id="hero-after-img" src="static/demos/bg_lotto_final.jpg" alt="ArbDR Rectified Output" />
             </div>
             <div class="curtain-divider"></div>
             <div class="curtain-handle">↔</div>
@@ -99,35 +100,39 @@
 
         <div class="teaser-panel">
           <div>
-            <div class="panel-eyebrow">Interactive Optical Teaser · Drag Divider</div>
-            <h2 class="teaser-heading">Coarse-to-Fine Warps in a Single Sampling Pass</h2>
+            <div class="panel-eyebrow">Interactive Optical Teaser · 3 Paper Regimes</div>
+            <h2 class="teaser-heading">One Architecture for All Capture Regimes</h2>
             <p class="teaser-copy">
-              Switch real capture regimes below. Notice how Stage 1 locks the page into canonical framing before Stage 2 unwraps coarse curls and Stage 3 straightens text lines.
+              Built for real-world document captures: <strong>heavy background clutter</strong> (e.g., 65% soil/desk), <strong>incomplete cropped boundaries</strong>, and <strong>severe physical warps</strong>. Stage 1 frames the sheet before Stage 2 unwraps folds and Stage 3 refines line entropy.
             </p>
             <div class="segment-pills">
-              <button class="seg-pill active" type="button" data-hero-sample="warpdoc">Cluttered Scene</button>
-              <button class="seg-pill" type="button" data-hero-sample="udir">Incomplete Boundary</button>
-              <button class="seg-pill" type="button" data-hero-sample="docunet">Curved Page</button>
+              <button class="seg-pill active" type="button" data-hero-sample="bg_lotto">1 · Large Background (65% BG)</button>
+              <button class="seg-pill" type="button" data-hero-sample="inc_amex">2 · Incomplete Boundary</button>
+              <button class="seg-pill" type="button" data-hero-sample="comp_door">3 · Complete Severe Warp</button>
+            </div>
+            <div class="hero-adapt-row">
+              <span class="hero-adapt-pill" id="hero-adapt-pill">65% Background · Auto-stopped at 2 F-Net iters · H_align: 1.983° → 1.759° (-11.3%)</span>
+              <button class="hero-try-link" id="hero-try-btn" type="button">Run live on CPU ↓</button>
             </div>
           </div>
 
           <div class="progression-block">
-            <div class="progression-label" id="hero-stage-title">Cascaded Stages · WarpDoc Cluttered Scene (Click stage to zoom)</div>
+            <div class="progression-label" id="hero-stage-title">Cascaded Stages · LOTTO Receipt on Gravel Soil (Click stage to zoom)</div>
             <div class="hero-stages">
               <div class="hero-stage-card">
-                <img id="hero-stage-1" src="static/demos/warpdoc_stage1.jpg" alt="Stage 1 L-Net canonical affine output" />
+                <img id="hero-stage-1" src="static/demos/bg_lotto_stage1.jpg" alt="Stage 1 L-Net canonical affine output" />
                 <div class="stage-num">1 · L-Net</div>
-                <div class="stage-note">Canonical Affine</div>
+                <div class="stage-note">Reject Clutter</div>
               </div>
               <div class="hero-stage-card">
-                <img id="hero-stage-2" src="static/demos/warpdoc_stage2.jpg" alt="Stage 2 C-Net coarse unwarping output" />
+                <img id="hero-stage-2" src="static/demos/bg_lotto_stage2.jpg" alt="Stage 2 C-Net coarse unwarping output" />
                 <div class="stage-num">2 · C-Net</div>
                 <div class="stage-note">Global Unwarp</div>
               </div>
               <div class="hero-stage-card">
-                <img id="hero-stage-3" src="static/demos/warpdoc_final.jpg" alt="Stage 3 F-Net adaptive final output" />
+                <img id="hero-stage-3" src="static/demos/bg_lotto_final.jpg" alt="Stage 3 F-Net adaptive final output" />
                 <div class="stage-num">3 · F-Net</div>
-                <div class="stage-note">Composed Final</div>
+                <div class="stage-note">H<sub>align</sub> Converged</div>
               </div>
             </div>
           </div>
@@ -158,19 +163,119 @@
 
       <div class="hairline-stages">
         <div class="hairline-stage">
-          <div class="idx">01 · L-Net</div>
+          <div class="idx">01 · L-Net (Background & Boundary Agnostic)</div>
           <h3>Canonical Affine Alignment</h3>
-          <p>Rejects cluttered backgrounds and extreme camera viewpoints by projecting coarse grid G₀ inside valid page regions into A = S<sub>norm</sub> · A<sub>init</sub>.</p>
+          <p>Unlike corner detectors that fail when edges are cut off or backgrounds exceed 60%, L-Net predicts a foreground control grid inside valid paper regions and projects it into affine transform A = S<sub>norm</sub> · A<sub>init</sub> via SVD—cropping clutter while preserving text aspect scale.</p>
         </div>
         <div class="hairline-stage">
-          <div class="idx">02 · C-Net</div>
-          <h3>Global Shape Unwarping</h3>
-          <p>Flattens physical paper curls and folds in the standardized view O₀, then analytically maps predictions back to native input coordinates.</p>
+          <div class="idx">02 · C-Net (Global Geometry)</div>
+          <h3>Coarse Shape Unwarping</h3>
+          <p>Operates solely in canonical view O₀ to flatten large-scale folds, curls, and perspective skews, then analytically pulls its 45 × 31 control grid back to raw input coordinates (D₁ = G₁ · A⁻¹) so no intermediate interpolation degrades resolution.</p>
         </div>
         <div class="hairline-stage">
-          <div class="idx">03 · F-Net</div>
-          <h3>Adaptive Content Refinement</h3>
-          <p>Composes residual 45 × 31 grids D<sub>m+1</sub> = D<sub>m</sub> ◁ G<sub>m+1</sub>, stopping automatically when text and table line entropy stabilizes (~1.2 steps avg.).</p>
+          <div class="idx">03 · F-Net (Adaptive Line Entropy)</div>
+          <h3>Self-Halting Content Refinement</h3>
+          <p>Composes residual grids D<sub>m+1</sub> = D<sub>m</sub> ◁ G<sub>m+1</sub> onto a single final remap. Unsupervised Axis-Aligned Line Entropy H<sub>align</sub> tracks tracked LSD text/table edges at every step and halts automatically once alignment converges (~1.2 iters avg.).</p>
+        </div>
+      </div>
+
+      <!-- Adaptive Stopping Criterion Interactive Spotlight -->
+      <div class="adaptive-spotlight" id="adaptive-spotlight">
+        <div class="spotlight-head">
+          <div>
+            <div class="panel-eyebrow" style="color:var(--accent);">Key Innovation · Unsupervised Adaptive Stopping (H<sub>align</sub>)</div>
+            <h3 class="spotlight-title">Why Fixed Iterations Fail — and How Line Entropy Halts Automatically</h3>
+            <p class="spotlight-sub">
+              Too few iterations leave heavy warps curved, while too many iterations over-warp clean layouts and inflate distortion (Table IV: Fixed 5-iter LD jumps 9.135 → 11.071). ArbDR measures foreground line-angle dispersion H<sub>align</sub> via RBF tracking and adapts step count per image.
+            </p>
+          </div>
+          <button type="button" class="spotlight-play-btn" id="adapt-play-btn">▶ Play Progression</button>
+        </div>
+
+        <div class="spotlight-grid">
+          <div>
+            <div class="adapt-step-pills" role="tablist" aria-label="Adaptive iteration steps">
+              <button type="button" class="adapt-step-btn" data-adapt-step="0">Iter 0 (C-Net)</button>
+              <button type="button" class="adapt-step-btn" data-adapt-step="1">Iter 1</button>
+              <button type="button" class="adapt-step-btn" data-adapt-step="2">Iter 2</button>
+              <button type="button" class="adapt-step-btn" data-adapt-step="3">Iter 3</button>
+              <button type="button" class="adapt-step-btn active" data-adapt-step="4">Iter 4 (Auto-Stop)</button>
+            </div>
+            <div class="adapt-visual-box">
+              <img id="adapt-step-img" src="static/demos/adapt_table_iter4.jpg" alt="Adaptive F-Net Iteration 4 on Curved Table" />
+              <div class="adapt-readout" id="adapt-step-readout">
+                <strong>Step 4 / 4 (Accepted → Converged):</strong> H<sub>align</sub> = <strong>1.109°</strong> (−41.2% vs C-Net). Step 5 rebounds to 1.123° ≥ 0.99×1.109° → <strong>Auto-Stopped</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="adapt-chart-wrap">
+              <div class="adapt-chart-title">
+                <span>Measured H<sub>align</sub> Trajectory (Lower = Straighter Lines)</span>
+                <div class="adapt-legend">
+                  <span><i class="legend-dot" style="background:#b93822;"></i> Severe Table (Stops @ 4)</span>
+                  <span><i class="legend-dot" style="background:#0d6e6e;"></i> Moderate Contract (Stops @ 1)</span>
+                </div>
+              </div>
+
+              <svg class="adapt-chart-svg" viewBox="0 0 460 232" role="img" aria-label="Adaptive Line Entropy convergence plot">
+                <!-- Grid & Axes -->
+                <line x1="48" y1="40" x2="432" y2="40" stroke="#e3dfd6" stroke-dasharray="3 3" />
+                <line x1="48" y1="88" x2="432" y2="88" stroke="#e3dfd6" stroke-dasharray="3 3" />
+                <line x1="48" y1="137" x2="432" y2="137" stroke="#e3dfd6" stroke-dasharray="3 3" />
+                <line x1="48" y1="185" x2="432" y2="185" stroke="#c8c2b6" />
+                <line x1="48" y1="30" x2="48" y2="185" stroke="#c8c2b6" />
+
+                <!-- Y-axis ticks -->
+                <text x="40" y="44" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">2.0°</text>
+                <text x="40" y="92" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">1.5°</text>
+                <text x="40" y="141" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">1.0°</text>
+                <text x="40" y="189" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">0.5°</text>
+
+                <!-- X-axis ticks -->
+                <text x="68" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">C-Net</text>
+                <text x="138" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">Iter 1</text>
+                <text x="208" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">Iter 2</text>
+                <text x="278" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">Iter 3</text>
+                <text x="348" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4f5863">Iter 4</text>
+                <text x="418" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a838e">Iter 5</text>
+
+                <!-- DocReal Moderate Curve: [0.8759, 0.6279, (rejected 0.6419)] -->
+                <polyline points="68,148.7 138,172.6" fill="none" stroke="#0d6e6e" stroke-width="2.5" />
+                <line x1="138" y1="172.6" x2="208" y2="171.3" stroke="#0d6e6e" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.65" />
+                <circle cx="68" cy="148.7" r="4.5" fill="#0d6e6e" />
+                <circle cx="138" cy="172.6" r="5" fill="#0d6e6e" />
+                <circle cx="208" cy="171.3" r="4.5" fill="#f9f8f5" stroke="#0d6e6e" stroke-width="2" />
+                <text x="138" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d6e6e">0.63° Stop</text>
+                <text x="215" y="175" font-family="JetBrains Mono, monospace" font-size="9" fill="#0d6e6e" opacity="0.85">0.64° ✕</text>
+
+                <!-- WarpDoc 0021 Severe Curve: [1.8867, 1.325, 1.1654, 1.1531, 1.1094, (rejected 1.1232)] -->
+                <polyline points="68,51.0 138,105.3 208,120.7 278,121.9 348,126.1" fill="none" stroke="#b93822" stroke-width="2.8" />
+                <line x1="348" y1="126.1" x2="418" y2="124.8" stroke="#b93822" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.65" />
+                <circle cx="68" cy="51.0" r="4.5" fill="#b93822" />
+                <circle cx="138" cy="105.3" r="4.5" fill="#b93822" />
+                <circle cx="208" cy="120.7" r="4.5" fill="#b93822" />
+                <circle cx="278" cy="121.9" r="4.5" fill="#b93822" />
+                <circle cx="348" cy="126.1" r="5" fill="#b93822" />
+                <circle cx="418" cy="124.8" r="4.5" fill="#f9f8f5" stroke="#b93822" stroke-width="2" />
+
+                <!-- Labels on Severe Curve -->
+                <text x="76" y="48" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#b93822">1.89°</text>
+                <text x="144" y="99" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#b93822">1.33°</text>
+                <text x="348" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#b93822">1.11° Stop</text>
+                <text x="418" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#b93822" opacity="0.85">1.12° ✕</text>
+
+                <!-- Active Highlight Ring controlled by JS -->
+                <circle id="adapt-svg-focus" cx="348" cy="126.1" r="10" fill="rgba(185,56,34,0.16)" stroke="#b93822" stroke-width="2" />
+              </svg>
+            </div>
+
+            <div class="adapt-rule-box">
+              <strong>Criterion Rule:</strong> Extract horizontal &amp; vertical LSD segments from foreground C-Net grid and propagate via RBF interpolation. Accept step <em>m</em> iff <code>H<sub>align</sub>(m) &lt; τ · H<sub>align</sub>(m−1)</code> with <code>τ = 0.99</code>.<br />
+              <strong>Ablation Impact (Table IV):</strong> Cuts fixed-iteration over-warping from <code>11.071</code> → <code>9.528</code> LD while achieving best <code>AD (0.201)</code>, <code>AAD (0.062)</code>, and <code>ACER (0.031)</code>.
+            </div>
+          </div>
         </div>
       </div>
 
@@ -178,13 +283,14 @@
         <figure class="paper-figure" style="margin:0;">
           <img src="static/figures/fig1_taxonomy.png" alt="Figure 1: Taxonomy of arbitrary document distortions" />
           <figcaption class="fig-cap">
-            <strong>Fig. 1 — Distortion Taxonomy.</strong> Arbitrary captures span complete vs. incomplete boundaries under perspective, coarse physical shape, and local content warps.
+            <strong>Fig. 1 — Distortion Taxonomy.</strong> Arbitrary captures span complete vs. incomplete boundaries under perspective, coarse physical shape, large cluttered backgrounds, and local content warps.
           </figcaption>
         </figure>
 
         <div>
           <div class="hairline-tabs" role="tablist">
             <button class="hairline-tab active" type="button" data-proto-tab="proto-stop">Stopping Criterion (Fig. 3)</button>
+            <button class="hairline-tab" type="button" data-proto-tab="proto-crop">Incomplete Synthesis (Supp. Fig. 1)</button>
             <button class="hairline-tab" type="button" data-proto-tab="proto-acer">Layout-Aligned ACER (Fig. 4)</button>
             <button class="hairline-tab" type="button" data-proto-tab="proto-aadm">Masked AAD-M (Fig. 5)</button>
           </div>
@@ -194,6 +300,15 @@
               <img src="static/figures/fig3_stopping.png" alt="Figure 3: Unsupervised stopping criterion via line entropy" />
               <figcaption class="fig-cap">
                 <strong>Fig. 3 — Axis-Aligned Line Entropy.</strong> Foreground LSD segments are tracked via RBF interpolation so F-Net halts automatically without ground-truth supervision.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div id="proto-crop" class="tab-panel">
+            <figure class="paper-figure" style="margin:0;">
+              <img src="static/figures/supp_cropdata.png" alt="Supplementary Figure 1: Synthetic incomplete-boundary training data pipeline" />
+              <figcaption class="fig-cap">
+                <strong>Supp. Fig. 1 — Boundary-Agnostic Training Data.</strong> Synthesizes paired incomplete-boundary and heavy-background warps with consistent forward/backward flow labels for L-Net, C-Net, and F-Net.
               </figcaption>
             </figure>
           </div>
@@ -220,7 +335,31 @@
     </div>
   </section>
 
-  <!-- Section 3: Visual & Quantitative Highlights -->
+  <!-- Section 3: Interactive 8-Case Real-World Gallery -->
+  <section id="cases" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Multi-Regime Case Gallery</div>
+          <h2 class="section-title">Eight Real-World Cases Across All Capture Regimes</h2>
+          <p class="section-desc">
+            Inspect side-by-side ONNX CPU rectifications spanning <strong>large cluttered backgrounds</strong> (up to 65% non-document area), <strong>incomplete cropped boundaries</strong>, and <strong>severe physical warps</strong>. Click any image to zoom or send straight to the Live Studio.
+          </p>
+        </div>
+
+        <div class="hairline-tabs" style="margin-bottom:0;border-bottom:none;" role="tablist" aria-label="Filter showcase cases">
+          <button class="hairline-tab active" type="button" data-case-filter="all">All (8)</button>
+          <button class="hairline-tab" type="button" data-case-filter="large_bg">Large Background (3)</button>
+          <button class="hairline-tab" type="button" data-case-filter="incomplete">Incomplete Boundary (2)</button>
+          <button class="hairline-tab" type="button" data-case-filter="complete">Complete Severe Warp (3)</button>
+        </div>
+      </div>
+
+      <div id="case-gallery-grid" class="case-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: Visual & Quantitative Highlights -->
   <section id="results" class="section">
     <div class="container">
       <div class="section-head">
@@ -235,7 +374,9 @@
         <div class="hairline-tabs" style="margin-bottom:0;border-bottom:none;">
           <button class="hairline-tab active" type="button" data-gallery-tab="gal-core">Academic SOTA (Fig. 6)</button>
           <button class="hairline-tab" type="button" data-gallery-tab="gal-product">vs. Commercial Apps (Fig. 7)</button>
+          <button class="hairline-tab" type="button" data-gallery-tab="gal-dir-docreal">DIR300 &amp; DocReal</button>
           <button class="hairline-tab" type="button" data-gallery-tab="gal-iter">Iterative Steps (Supp. Fig. 2)</button>
+          <button class="hairline-tab" type="button" data-gallery-tab="gal-aocr">Layout-OCR (Fig. 8)</button>
           <button class="hairline-tab" type="button" data-gallery-tab="gal-limit">Limitations (Fig. 9)</button>
         </div>
       </div>
@@ -257,11 +398,35 @@
           </figcaption>
         </figure>
       </div>
+      <div id="gal-dir-docreal" class="tab-panel">
+        <div class="supp-dual-grid">
+          <figure class="paper-figure" style="margin:0;">
+            <img src="static/figures/supp_dir300.jpg" alt="Supplementary Figure: Qualitative comparisons on DIR300 benchmark" />
+            <figcaption class="fig-cap">
+              <strong>DIR300 Qualitative Comparison.</strong> Real outdoor and indoor perspectives with shadows and curved bindings (AAD 0.054 · ACER 0.042).
+            </figcaption>
+          </figure>
+          <figure class="paper-figure" style="margin:0;">
+            <img src="static/figures/supp_docreal.jpg" alt="Supplementary Figure: Qualitative comparisons on DocReal Chinese benchmark" />
+            <figcaption class="fig-cap">
+              <strong>DocReal (Chinese Documents).</strong> Contracts, receipts, and tables with dense character grids (AAD 0.061 · ACER 0.339).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
       <div id="gal-iter" class="tab-panel">
         <figure class="paper-figure" style="margin:0;">
           <img src="static/figures/supp_iter_ablation.jpg" alt="Supplementary Figure 2: Iterative refinement steps" />
           <figcaption class="fig-cap">
             <strong>Supp. Fig. 2 — Iterative Progression.</strong> Most global curvature resolves after C-Net, while 1–2 F-Net iterations straighten residual wavy text lines cleanly.
+          </figcaption>
+        </figure>
+      </div>
+      <div id="gal-aocr" class="tab-panel">
+        <figure class="paper-figure" style="margin:0;">
+          <img src="static/figures/fig8_aocr_cases.jpg" alt="Figure 8: Layout-Aligned OCR ACER comparison cases" />
+          <figcaption class="fig-cap">
+            <strong>Fig. 8 — Layout-Aligned OCR (ACER) Qualitative Examples.</strong> Shows why standard OCR CER misfires on multi-column layouts whereas Layout-Aligned ACER isolates true geometric straightness.
           </figcaption>
         </figure>
       </div>
@@ -610,16 +775,11 @@
               Upload Photo
             </button>
             <input id="demo-file-input" type="file" accept="image/*" hidden />
-            <div class="studio-group" role="group" aria-label="Demo samples">
-              <button type="button" class="studio-btn active" data-demo-sample="udir">UDIR</button>
-              <button type="button" class="studio-btn" data-demo-sample="docunet">DocUNet</button>
-              <button type="button" class="studio-btn" data-demo-sample="warpdoc">WarpDoc</button>
-            </div>
           </div>
 
           <div class="studio-group">
             <div class="studio-seg" role="group" aria-label="Inference mode">
-              <button type="button" class="active" data-demo-mode="adaptive">Adaptive</button>
+              <button type="button" class="active" data-demo-mode="adaptive">Adaptive (H<sub>align</sub>)</button>
               <button type="button" data-demo-mode="fast">Fast 1-Iter</button>
             </div>
             <div class="studio-seg" role="group" aria-label="View layout">
@@ -631,13 +791,18 @@
           </div>
         </div>
 
-        <!-- Main Darkroom Canvas (Supports Drop Upload) -->
+        <!-- Categorized 8-Sample Preset Thumbnail Strip -->
+        <div class="studio-presets" id="demo-preset-bar" role="group" aria-label="Eight categorized benchmark samples">
+          <span class="preset-group-label">Presets:</span>
+        </div>
+
+        <!-- Main Darkroom Canvas (Supports Drop Upload; Defaults to adapt_table) -->
         <div class="studio-canvas" id="demo-stage-drop">
           <div class="studio-curtain-view" id="demo-curtain-view">
             <div class="curtain-frame" id="demo-curtain" tabindex="0" aria-label="Interactive rectified result comparison">
-              <img id="demo-before-img" class="curtain-base" src="static/demos/udir_input.jpg" alt="Distorted Document Input" />
+              <img id="demo-before-img" class="curtain-base" src="static/demos/adapt_table_input.jpg" alt="Distorted Document Input" />
               <div class="curtain-after">
-                <img id="demo-after-img" src="static/demos/udir_final.jpg" alt="Rectified Output" />
+                <img id="demo-after-img" src="static/demos/adapt_table_final.jpg" alt="Rectified Output" />
               </div>
               <div class="curtain-divider"></div>
               <div class="curtain-handle">↔</div>
@@ -649,11 +814,11 @@
           <div class="studio-side-view" id="demo-side-view">
             <div class="side-pane">
               <div class="side-pane-label">Distorted Input</div>
-              <img id="demo-side-before" src="static/demos/udir_input.jpg" alt="Distorted Document Input Side View" />
+              <img id="demo-side-before" src="static/demos/adapt_table_input.jpg" alt="Distorted Document Input Side View" />
             </div>
             <div class="side-pane">
               <div class="side-pane-label" style="color:#e4715a;">ArbDR Rectified Output</div>
-              <img id="demo-side-after" src="static/demos/udir_final.jpg" alt="Rectified Output Side View" />
+              <img id="demo-side-after" src="static/demos/adapt_table_final.jpg" alt="Rectified Output Side View" />
             </div>
           </div>
         </div>
@@ -666,8 +831,11 @@
             <div class="tele-item"><span class="tele-k">L / C / F:</span> <span class="tele-v" id="tele-breakdown">—</span></div>
             <div class="tele-item"><span class="tele-k">Resolution:</span> <span class="tele-v" id="tele-res">—</span></div>
           </div>
-          <span class="studio-msg" id="demo-message">Drag slider or drop a custom document image onto the canvas above.</span>
+          <span class="studio-msg" id="demo-message">Pick any of the 8 real presets above or drop a custom document photo onto the canvas.</span>
         </div>
+
+        <!-- Live Adaptive Entropy Trace Strip -->
+        <div class="studio-entropy-strip" id="demo-entropy-strip"></div>
 
         <!-- Stage Toggle + Custom API Endpoint -->
         <div class="studio-subbar">
@@ -687,19 +855,19 @@
         <!-- 4-Stage Filmstrip -->
         <div id="demo-stage-grid" class="stage-filmstrip">
           <div class="film-card">
-            <img id="stage-img-input" src="static/demos/udir_input.jpg" alt="Input I₀" />
+            <img id="stage-img-input" src="static/demos/adapt_table_input.jpg" alt="Input I₀" />
             <span>Input I₀</span>
           </div>
           <div class="film-card">
-            <img id="stage-img-1" src="static/demos/udir_stage1.jpg" alt="Stage 1 L-Net (O₀)" />
+            <img id="stage-img-1" src="static/demos/adapt_table_stage1.jpg" alt="Stage 1 L-Net (O₀)" />
             <span>Stage 1 · L-Net (O₀)</span>
           </div>
           <div class="film-card">
-            <img id="stage-img-2" src="static/demos/udir_stage2.jpg" alt="Stage 2 C-Net (O₁)" />
+            <img id="stage-img-2" src="static/demos/adapt_table_stage2.jpg" alt="Stage 2 C-Net (O₁)" />
             <span>Stage 2 · C-Net (O₁)</span>
           </div>
           <div class="film-card">
-            <img id="stage-img-final" src="static/demos/udir_final.jpg" alt="Stage 3 F-Net (Final)" />
+            <img id="stage-img-final" src="static/demos/adapt_table_final.jpg" alt="Stage 3 F-Net (Final)" />
             <span>Stage 3 · F-Net (Final)</span>
           </div>
         </div>

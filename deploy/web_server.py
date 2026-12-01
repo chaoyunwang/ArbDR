@@ -168,6 +168,9 @@ class ArbDRRequestHandler(SimpleHTTPRequestHandler):
                 "width": int(w_out),
                 "height": int(h_out),
                 "iters_used": int(res["iters_used"]),
+                "entropy_trace": res.get("entropy_trace", []),
+                "num_lines": int(res.get("num_lines", 0)),
+                "stop_reason": res.get("stop_reason", mode),
                 "timing_ms": {k: round(float(v), 2) for k, v in res["timing_ms"].items()},
                 "rectified_base64": _encode_data_url(res["rectified_bgr"], ext=".png"),
             }
